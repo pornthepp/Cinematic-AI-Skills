@@ -3,6 +3,28 @@
 Use this after an image exists, or when planning an iterative prompt refinement
 workflow.
 
+## Composition-Only Repair: Beautiful Photograph, Not A Film Frame
+
+Use this when identity, skin, wardrobe, lighting, and realism work but the image
+reads as a portrait or editorial photograph rather than a story frame.
+
+Prioritize these variables first:
+
+1. physical camera position;
+2. subject-environment blocking;
+3. depth strategy and focus anchor;
+4. camera distance and field-of-view intent;
+5. deliberate edge management.
+
+Preserve successful identity, expression, wardrobe, lighting, and materials.
+After the spatial repair, re-check dependent eyelines, exposure, scale, and
+action. Do not compensate with a darker vignette, more blur, letterbox bars, or
+cinematic adjectives.
+
+If the result shows a generic walk or marching gait, keep the visual design and
+change only the performance layer: destination, context-relative pace, weight,
+gaze, and one environmental adaptation.
+
 ## Four-Pass Review
 
 ### Pass 1: Composition And Geometry
@@ -10,6 +32,8 @@ workflow.
 Check:
 
 - Horizon, perspective, vanishing lines.
+- Physical camera position and subject-environment blocking.
+- Declared depth strategy, focus anchor, and deliberate edge management.
 - Object placement and scale.
 - Crops and edge tangents.
 - Repeated background patterns.

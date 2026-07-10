@@ -2,6 +2,81 @@
 
 Use this when building the final image prompt.
 
+## Narrative Cinematic Still Blueprint
+
+Use this before the general six-part blueprint when the intended image function
+is a film still, movie scene, story moment, or storyboard frame.
+
+### Physical Camera Position
+
+State the physical camera position relative to subject and set. Shot size and a
+focal-length number alone do not locate the camera.
+
+### Subject-Environment Blocking
+
+Use subject-environment blocking: place the character or product within
+architecture and state how a person, prop, boundary, route, or open space shapes
+the action and frame. Avoid an isolated subject before a generic background.
+
+### Depth Strategy
+
+Choose a depth strategy: layered depth, deep-focus staging, selective shallow focus, compressed space, or intentional flatness.
+When layered depth is chosen, require at least two independent depth cues.
+Never add or invent foreground clutter, an object, occlusion, or a layer merely to satisfy a count.
+
+### Focus Strategy
+
+Name the focus anchor and state whether clarity holds, falls toward another
+plane, or transitions. Focus strategy is separate from lens choice. Shallow
+depth of field alone is insufficient as a depth strategy and is not a cinema
+marker.
+
+### Camera Distance And Field Of View
+
+Camera position determines perspective; focal length determines field of view from that position.
+State camera distance and field of view together.
+A distance change made to preserve subject size creates expanded or compressed spatial relationships.
+Qualify millimeter values by format or full-frame equivalent.
+
+### Edge Management
+
+Choose deliberate edge management. A clean, open, or unobstructed edge can be
+correct. No visible framing device is required. Do not default to or force a
+vignette, foreground object, or occlusion. Avoid a generic dark vignette.
+
+### Compact Contract
+
+For an extreme close-up (ECU), insert, reaction detail, or subjective fragment,
+use a compact contract: story beat, physical camera relationship, focus anchor,
+and deliberate crop or edge logic. Mark withheld spatial context as intentional.
+Do not supply foreground clutter or a fake background.
+
+### Reference Role Precedence
+
+Assign identity, content, composition, pose, or style roles.
+An identity-only portrait reference does not lock or force its crop, composition, camera, background, or lens.
+A composition reference controls layout only when explicitly labeled or assigned for composition.
+
+### Angle And Device Guardrails
+
+Camera-angle associations are hypotheses, not fixed meanings. Support them with
+blocking, eyeline, scale, performance, or environment; angle alone does not prove
+power or weakness. Shallow depth of field alone is insufficient as a depth strategy.
+Foreground and vignette are not mandatory and must be motivated when
+used. Cinematic does not mean shallow focus, visible foreground, vignette,
+widescreen framing, or a particular focal length.
+
+### Assembly Order
+
+1. story moment and visible action;
+2. physical camera position and viewpoint;
+3. subject-environment blocking;
+4. depth strategy and focus plan;
+5. camera distance, field of view, and deliberate edge management;
+6. motivated lighting;
+7. identity, material, skin, and texture;
+8. optional color or finish after composition.
+
 ## Six-Part Blueprint
 
 Write a complete production brief, integrating instructions from other cinematic skills when appropriate:

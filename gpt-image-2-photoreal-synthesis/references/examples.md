@@ -2,6 +2,33 @@
 
 Worked examples showing input and full output.
 
+## Narrative Cinematic Still
+
+### User Input
+
+> A tired Bangkok office worker reaches a station during evening rush hour.
+> Photorealistic, but make it look like a film frame rather than a portrait.
+
+### Output
+
+```text
+At evening rush hour, an office worker reaches the station entrance as crossing
+commuters close the direct route. Camera at waist height beside a newsstand,
+several meters across the walkway, observing him inside the crowd rather than
+isolating him against it. He holds frame right and angles toward the opening;
+the station stairs and pavement seams lead deeper into frame. Layered-depth
+strategy: a soft newsstand edge near lens, the worker and crossing commuters on
+the subject plane, readable station signs beyond. Focus anchors on his face and
+upper body while nearby passers soften but remain legible as obstacles. Normal
+field of view from an observational camera distance. The left edge stays open
+toward the gap he needs; no generic dark vignette. Preserve natural skin,
+office-worn fabric, humid air, and plausible practical light only after the
+spatial construction is established.
+```
+
+The prompt begins with the story moment and camera relationship, not with
+`portrait of`, lens metadata, skin detail, or a color grade.
+
 ## Example 1: Product Photo Prompt
 
 ### User Input

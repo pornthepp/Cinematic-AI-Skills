@@ -9,6 +9,48 @@ license: Complete terms in LICENSE.txt
 Create precise text prompts for realistic, controlled, non-sloppy GPT Image 2
 images.
 
+## Narrative Cinematic Mode
+
+Activate Narrative Cinematic Mode for a film still, cinematic frame, movie
+scene, story moment, or storyboard frame.
+Required: read and follow `references/photoreal-prompt-framework.md` before
+producing an image prompt in Narrative Cinematic Mode.
+
+For hybrid requests, intended image function decides. A story beat plus a
+subject-environment relationship makes Narrative Cinematic Mode win over
+portrait, editorial, or product defaults. Subject category alone does not decide
+the mode. Preserve ordinary portrait and headshot workflows, clean editorial
+workflows, and ordinary product workflows when scene construction is not asked.
+
+Resolve spatial decisions before skin, texture, lighting polish, or realism tags:
+
+- **Physical camera position:** locate the camera relative to subject and set.
+- **Subject-environment blocking:** place the subject inside architecture and
+  state how people, props, boundaries, or open space affect the action.
+- **Depth strategy:** choose layered depth, deep focus, selective shallow focus,
+  compressed space, or intentional flatness.
+- **Focus plan:** name the focus anchor and behavior separately from lens choice.
+- **Lens and distance:** state camera distance and field of view together.
+- **Edge management:** choose deliberate containment, clean or open edges,
+  obstruction, reflection, shadow, or subtle optical falloff.
+
+For an extreme close-up (ECU), insert, reaction detail, or subjective fragment,
+use a compact contract: story beat, physical camera relationship, focus anchor,
+and deliberate crop or edge logic. Mark withheld spatial context as intentional.
+Do not supply foreground clutter or a fake background.
+
+## Reference Role Precedence
+
+Assign identity, content, composition, pose, or style roles.
+An identity-only portrait reference does not lock or force its crop, composition, camera, background, or lens.
+A composition reference controls layout only when explicitly labeled or assigned for composition.
+
+In Narrative Cinematic Mode, apply the anti-portrait guardrail: avoid portrait of
+or editorial photo of as the opening phrase. Open with the story event and
+spatial construction. Foreground and vignette are not mandatory and must be
+motivated when used. Avoid a generic dark vignette; shallow focus is not a depth
+strategy by itself, and a clean or open edge remains valid.
+
 ## Token Discipline
 
 Start here. Read only the reference that matches the task:
@@ -27,11 +69,13 @@ Start here. Read only the reference that matches the task:
 
 ## Quick Workflow
 
-1. Determine the image goal: product, portrait, editorial still, typography,
-   brand image, or prompt cleanup.
+1. Determine the image goal and mode: narrative cinematic still, product,
+   portrait, editorial still, typography, brand image, or prompt cleanup.
 2. Identify the subject, material, environment, lighting, camera feeling, color,
    and realism details. **Consult sibling cinematic skills (composition, color look development, acting performance, ethical representation) to ensure professional cinematic control.**
-3. Write the prompt as a production brief, not tag soup.
+3. For Narrative Cinematic Mode, put story moment, camera position, blocking,
+   depth, focus, distance/FOV, and edges before surface realism. Otherwise keep
+   the mode-appropriate clean workflow. Write a production brief, not tag soup.
 4. Use positive constraints: say exactly what should appear, where, and how.
 5. If reference images are used, apply the Ref-over-Text Rule: map filenames to placeholders in a `REFERENCE INPUTS` block, provide a cinematic photoreal style override, and ensure the prompt only describes actions or changes without repeating/contradicting what is in the reference.
 6. Avoid Stable Diffusion and Midjourney-specific syntax unless the user explicitly switches pipelines.

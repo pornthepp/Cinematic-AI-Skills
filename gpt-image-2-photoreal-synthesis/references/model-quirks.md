@@ -4,6 +4,18 @@ Knowledge specific to GPT Image 2 that goes beyond general prompt writing. This
 file covers behaviors, limitations, and techniques that only apply to this
 model.
 
+## Composition Priority In Narrative Cinematic Mode
+
+Do not let common square, centered, portrait, symmetry, or beauty-image priors
+override a requested film scene. Put the story event, physical camera position,
+blocking, depth strategy, and focus plan before skin, material, lighting polish,
+or style language. A portrait reference assigned only to identity does not
+control the crop or composition.
+
+Do not add letterbox bars, a dark vignette, foreground clutter, or strong blur
+to imitate cinema. Intentional flatness, a clean close-up, or an open edge can be
+correct when motivated by the shot.
+
 ## How GPT Image 2 Differs From Other Image Models
 
 GPT Image 2 is not a diffusion model. It is an autoregressive transformer that
