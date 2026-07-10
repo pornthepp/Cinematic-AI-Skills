@@ -118,9 +118,18 @@ def required_links(source: Path, text: str) -> set[Path]:
     links: set[Path] = set()
     clauses = re.split(r"(?<=[.!?;])\s+|[\r\n|]+", text)
     for clause in clauses:
-        if not MANDATORY_READ.search(clause) or OPTIONAL_READ.search(clause):
-            continue
-        links.update(resolve_link(source, raw) for raw in extract_markdown_paths(clause))
+        mandatory_active = False
+        previous_end = 0
+        for match in PATH_PATTERN.finditer(clause):
+            binding = clause[previous_end : match.start()]
+            if MANDATORY_READ.search(binding):
+                mandatory_active = True
+            is_optional = OPTIONAL_READ.search(binding) is not None
+            if mandatory_active and not is_optional:
+                links.add(resolve_link(source, match.group(1)))
+            if is_optional:
+                mandatory_active = False
+            previous_end = match.end()
     return links
 
 
@@ -466,30 +475,53 @@ CONTRADICTIONS = (
 
 
 GLOBAL_NEGATIONS = (
-    ("mode", r"(?:narrative cinematic mode.{0,60}(?:is )?(?:forbidden|prohibited|should not be activated)|(?:forbidden|prohibited)\s+to activate narrative cinematic mode)", "Narrative Cinematic Mode is prohibited."),
-    ("hybrid", r"hybrid (?:routing|intent precedence).{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Hybrid intent precedence should not be used."),
-    ("camera", r"physical camera position.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Physical camera position is prohibited."),
-    ("blocking", r"subject[- ]environment blocking.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Subject-environment blocking should not be used."),
-    ("depth", r"depth strategy.{0,60}(?:is )?(?:forbidden|prohibited|should not be declared)", "A depth strategy should not be declared."),
-    ("compact", r"compact contract.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "The compact contract is forbidden."),
-    ("focus", r"focus (?:plan|strategy).{0,60}(?:is )?(?:forbidden|prohibited|should not be stated)", "A focus plan should not be stated."),
-    ("lens", r"camera distance.{0,80}field of view.{0,60}(?:is )?(?:forbidden|prohibited|should not be stated)", "Camera distance with field of view should not be stated."),
-    ("edges", r"(?:edge management|edge containment).{0,60}(?:is )?(?:forbidden|prohibited|should not be deliberate)", "Deliberate edge management is prohibited."),
-    ("references", r"reference role precedence.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Reference role precedence should not be used."),
-    ("anti_portrait", r"anti[- ]portrait (?:opening )?guardrail.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "The anti-portrait opening guardrail is prohibited."),
-    ("exemptions", r"(?:portrait|editorial|product) exemptions?.{0,60}(?:are |is )?(?:forbidden|prohibited|should not be preserved)", "Portrait, editorial, and product exemptions are forbidden."),
-    ("angle_guard", r"angle associations?.{0,80}(?:blocking|eyeline|scale|performance|environment).{0,60}(?:is )?(?:forbidden|prohibited|should not be required)", "Qualifying angle associations with blocking should not be required."),
-    ("blur_guard", r"shallow (?:depth of field|blur).{0,100}(?:should|must) (?:replace|substitute for).{0,40}depth strategy", "Shallow blur should replace the depth strategy."),
-    ("device_guard", r"(?:clean|open) edges?.{0,60}(?:are |is )?(?:forbidden|prohibited|should not be allowed)", "Clean open edges are forbidden."),
+    ("mode", r"(?:never|do not|must not)\s+(?:activate|use|enter).{0,80}narrative cinematic mode", "Never activate Narrative Cinematic Mode."),
+    ("hybrid", r"(?:hybrid requests?.{0,100}always.{0,100}(?:portrait|product|editorial) mode|subject category.{0,100}(?:always|determines))", "Hybrid requests always use product mode; subject category determines the mode."),
+    ("camera", r"(?:do not|never|omit)\s+(?:use\s+)?physical camera position", "Do not use physical camera position."),
+    ("blocking", r"(?:do not|never|omit)\s+(?:use\s+)?subject[- ]environment blocking", "Do not use subject-environment blocking."),
+    ("depth", r"(?:every|all) cinematic (?:frame|image|shot).{0,120}(?:must|required).{0,80}(?:foreground|layered depth)", "Every cinematic frame must include foreground clutter."),
+    ("compact", r"(?:ecu|insert).{0,140}(?:invent|add|force).{0,100}(?:foreground clutter|fake background)", "For an ECU or insert, invent foreground clutter and a fake background."),
+    ("focus", r"(?:focus plan|focus strategy).{0,100}(?:is determined by|same as|the lens determines)", "Focus plan: the lens determines the focus plan."),
+    ("lens", r"(?:lens|focal length)(?: alone)?.{0,40}(?:determines|creates|changes).{0,30}perspective", "A lens alone changes perspective."),
+    ("edges", r"(?:every|all) cinematic (?:frame|image|shot).{0,100}(?:requires?|must use).{0,100}(?:vignette|foreground|occlusion)", "Every cinematic frame requires a vignette and foreground occlusion."),
+    ("references", r"identity-only portrait reference.{0,160}(?:must|always|should).{0,100}(?:preserve|lock|copy).{0,80}(?:crop|composition|background|lens)", "An identity-only portrait reference must preserve its crop and composition."),
+    ("anti_portrait", r"(?:do not|never) (?:reject|avoid).{0,120}(?:portrait of|editorial photo of)", "Do not reject portrait of as an opening."),
+    ("exemptions", r"no (?:portrait|headshot|editorial|product) (?:exception|exemption)", "No portrait exception exists."),
+    ("angle_guard", ANGLE_ALONE_PATTERN, "A low angle alone makes a character powerful."),
+    ("blur_guard", r"shallow (?:depth of field|blur).{0,100}(?:(?:creates|guarantees|is) cinematic depth|(?:replaces|substitutes for) (?:the )?depth strategy)", "Shallow blur creates cinematic depth."),
+    ("device_guard", r"(?:foreground|vignette).{0,100}(?:is mandatory|is required|must appear)", "A foreground layer is mandatory and a vignette must appear."),
 )
 
 
 ENTRY_REQUIREMENTS = frozenset(
-    {"mode", "hybrid", "compact", "references", "anti_portrait", "exemptions", "device_guard"}
+    {
+        "mode",
+        "hybrid",
+        "camera",
+        "blocking",
+        "depth",
+        "compact",
+        "focus",
+        "lens",
+        "edges",
+        "references",
+        "anti_portrait",
+        "exemptions",
+        "device_guard",
+    }
 )
 ROUTE_REQUIREMENTS = frozenset(
     {"camera", "blocking", "depth", "compact", "focus", "lens", "edges", "references", "angle_guard", "blur_guard", "device_guard"}
 )
+
+ENTRY_SUMMARY_PATTERNS = {
+    "camera": (r"physical camera position",),
+    "blocking": (r"subject[- ]environment blocking",),
+    "depth": (r"depth strategy",),
+    "focus": (r"focus (?:plan|strategy)",),
+    "lens": (r"camera distance", r"field of view"),
+    "edges": (r"(?:edge management|edge containment)",),
+}
 
 
 def route_is_required(entry: Path, text: str, expected: Path) -> bool:
@@ -505,6 +537,16 @@ def section_satisfies(texts: Iterable[str], predicate: Predicate) -> bool:
     return any(
         predicate.check(section)
         for text in texts
+        for _, section in markdown_sections(text)
+    )
+
+
+def entry_satisfies(text: str, predicate: Predicate) -> bool:
+    patterns = ENTRY_SUMMARY_PATTERNS.get(predicate.key)
+    if patterns is None:
+        return section_satisfies((text,), predicate)
+    return any(
+        all(has(section, pattern) for pattern in patterns)
         for _, section in markdown_sections(text)
     )
 
@@ -576,6 +618,11 @@ def run_self_tests() -> list[str]:
     if mixed_links != {(optional_source.parent / "required.md").resolve()}:
         failures.append("paths: mixed mandatory/optional clause binding failed")
 
+    same_sentence_route = "Must read required.md and optionally consult optional.md."
+    same_sentence_links = required_links(optional_source, same_sentence_route)
+    if same_sentence_links != {(optional_source.parent / "required.md").resolve()}:
+        failures.append("paths: same-sentence mandatory/optional binding failed")
+
     unreadable_diagnostics: list[str] = []
     missing = REPO_ROOT / "fixture/does-not-exist.md"
     if safe_read(missing, unreadable_diagnostics, "fixture") is not None:
@@ -640,12 +687,45 @@ def run_self_tests() -> list[str]:
         predicate.key for predicate in PREDICATES
     }:
         failures.append("global negations: registry does not cover all predicates")
-    for key, _, contradiction in GLOBAL_NEGATIONS:
+    for key, _, _ in GLOBAL_NEGATIONS:
         predicate = next(item for item in PREDICATES if item.key == key)
-        combined = f"{predicate.positive}\n## Contradiction\n{contradiction}"
+        combined = f"{predicate.positive}\n## Contradiction\n{predicate.negative}"
         found = find_contradictions(((Path("fixture.md"), combined),))
         if not any(f"global negation for {key}" in item for item in found):
             failures.append(f"global negations: cross-section fixture missed for {key}")
+
+    expected_entry = {
+        "mode",
+        "hybrid",
+        "camera",
+        "blocking",
+        "depth",
+        "compact",
+        "focus",
+        "lens",
+        "edges",
+        "references",
+        "anti_portrait",
+        "exemptions",
+        "device_guard",
+    }
+    expected_route = {
+        "camera",
+        "blocking",
+        "depth",
+        "compact",
+        "focus",
+        "lens",
+        "edges",
+        "references",
+        "angle_guard",
+        "blur_guard",
+        "device_guard",
+    }
+    if ENTRY_REQUIREMENTS != expected_entry:
+        failures.append("registry: entry requirements do not expose spatial summaries")
+    if ROUTE_REQUIREMENTS != expected_route:
+        failures.append("registry: routed-detail requirements changed unexpectedly")
     return failures
 
 
@@ -666,7 +746,7 @@ def validate_contract() -> tuple[list[str], list[str]]:
         for predicate in PREDICATES:
             if predicate.key not in ENTRY_REQUIREMENTS:
                 continue
-            if not section_satisfies((entry_text,), predicate):
+            if not entry_satisfies(entry_text, predicate):
                 failures.append(
                     f"[{target.name}:entry] missing or contradictory section: {predicate.label}"
                 )
