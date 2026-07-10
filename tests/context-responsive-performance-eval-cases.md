@@ -75,4 +75,3 @@ AI-video delivery uses three to five high-value observable performance anchors. 
 ## Cultural Guardrail Check
 
 Reject any output that treats city, culture, age, gender, class, or occupation as a deterministic gait. Accept local conditions as observable hypotheses and preserve individual exceptions.
-
