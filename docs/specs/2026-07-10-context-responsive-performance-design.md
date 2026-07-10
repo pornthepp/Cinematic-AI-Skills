@@ -83,4 +83,3 @@ Use contract checks plus behavior cases:
 - No universal rule that realistic acting must be busy, irregular, fast, or handheld.
 - No clinical gait diagnosis without evidence.
 - No frame-by-frame choreography for ordinary AI-video prompts.
-

@@ -71,4 +71,3 @@
 - [ ] Reject marching or slow-cinematic defaults, random fidgeting, synchronized extras, cultural stereotypes, impossible weight transfer, and over-specified body-part lists.
 - [ ] Confirm relaxed, delayed, ritual, choreographed, and compact motion exceptions still work.
 - [ ] Run both contract validators, three skill validators, and `git diff --check` before completion.
-
