@@ -44,6 +44,61 @@ does not need. Her slower pace serves an objective: postpone reaching the door.
 The same busy context produces different locomotion because the personal
 objective changes.
 
+## Fixing A Generic Object Action
+
+### User Input
+
+> A tired person gets home, unlocks the door with groceries, then catches it
+> before it closes. Make the action feel real.
+
+### Direction
+
+```text
+Object interaction: her attention target is the keyhole while the grocery bag
+pulls one shoulder down. Her free hand finds the key; the bag hand stays hooked
+around the handles, so it cannot also push the door. The door begins to swing
+back before she has fully crossed the threshold. She plants the nearer foot,
+turns her hip toward the frame, and catches the door with her forearm while the
+bag shifts against her leg. Contact points, force, and weight transfer create
+the consequence: the door stops, the bag settles, and only then can she exhale.
+```
+
+## Fixing A Generic Social Reaction
+
+### User Input
+
+> Two colleagues wait outside a meeting room. One reads bad news on a phone;
+> the other notices before a word is spoken.
+
+### Direction
+
+```text
+Social response: the colleague with the phone stops reading halfway through the
+screen and lets the hand holding it lower a few centimeters. The other notices
+the break in attention from across the small waiting area, shifts closer but
+leaves enough distance to avoid crowding, and waits for eye contact instead of
+asking immediately. The first person sees the offered space, looks up once, then
+turns the phone face-down. Reaction changes distance, gaze, timing, and the
+available space between them without making both people perform the same emotion.
+```
+
+## Still-Image Decisive Moment
+
+### User Input
+
+> Create a still image of a person about to leave a difficult conversation.
+
+### Direction
+
+```text
+Still-image decisive moment: just before leaving, one hand has already closed
+around the door handle while the other person speaks from behind. The body faces
+the exit but the head has turned only halfway back. The hand has not opened the
+door yet; that interrupted contact makes the just after readable. Distance across
+the room, the unfinished turn, and the held gaze supply visible evidence of a
+decision that is not complete.
+```
+
 ## Example 1: Turning Emotion Into Playable Direction
 
 ### User Input

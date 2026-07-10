@@ -64,6 +64,10 @@ Start here. Read only the reference that matches the task:
    observable performance anchors: pace or rhythm, weight or posture, gaze,
    load when relevant, and one environmental adaptation. Carry the motion
    trajectory from initiation through one adjustment to the end state.
+   Apply behavior intelligence to every action family: locomotion, object
+   interaction, social response, waiting, and listening. State attention,
+   contact or distance, and one visible consequence instead of attaching a
+   generic emotion label to a pose.
 4. Choose camera: name the shot size, angle, and movement. Not "cinematic
    angle."
 5. Add performance as visible behavior — breath, gaze direction, posture shift,

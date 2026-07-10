@@ -20,6 +20,14 @@ destinations, attention targets, loads, and gap choices. Nearby reactions may
 propagate, but do not make every extra start, look, turn, or step in sync unless
 the scene is choreographed, drilled, or ritualized.
 
+### Object Interaction And Social Response
+
+For object interaction, state contact points, force or support, attention, and
+one consequence: a door resists, a cup tilts, a bag changes balance, or a tool
+causes a visible result. For social response, state who notices first, distance,
+attention, reaction, and the choice to approach, wait, withdraw, touch, or leave
+space. Do not animate objects or people as disconnected decorative gestures.
+
 ## Action or Fight
 
 Prioritize physical clarity over speed.

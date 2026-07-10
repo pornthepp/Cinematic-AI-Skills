@@ -23,6 +23,7 @@
 - **References:** For each reference, label content, composition, style attributes, or identity
 - **Motion and continuity (video):** Initial state, subject motion, camera behavior, timing, end state
 - **Context-responsive performance (video):** Objective, motion signature, environmental adaptation, trajectory; three to five anchors
+- **Behavior intelligence (image or video):** Situation, intent, attention, action family, physical response, consequence; for stills, just-before and just-after evidence
 - **Required elements:**
 - **Exclusions and risks:**
 - **Unknowns and assumptions:**

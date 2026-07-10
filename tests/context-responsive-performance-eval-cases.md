@@ -75,3 +75,35 @@ AI-video delivery uses three to five high-value observable performance anchors. 
 ## Cultural Guardrail Check
 
 Reject any output that treats city, culture, age, gender, class, or occupation as a deterministic gait. Accept local conditions as observable hypotheses and preserve individual exceptions.
+
+## Case 8: Object Interaction
+
+**Input:** A tired person arrives home, unlocks a door while holding a grocery bag, then catches the door before it closes.
+
+**Pass:** The prompt identifies the attention target, occupied hand, grip or contact points, plausible force and weight transfer, and a visible consequence when the door begins to close.
+
+**Fail:** The key, bag, hand, and door float independently; both hands perform incompatible actions; or the person only "looks tired" without changing behavior.
+
+## Case 9: Social Response
+
+**Input:** Two colleagues wait outside a meeting room. One receives bad news on a phone; the other notices before a word is spoken.
+
+**Pass:** The prompt states attention, distance, the first person's readable change, and the second person's reaction or choice not to intrude. Listening and response alter posture, gaze, timing, or available space.
+
+**Fail:** Both people display the same generic sadness, stare at the camera, or react in sync without seeing a cause.
+
+## Case 10: Still-Image Decisive Moment
+
+**Input:** Create a single realistic image of a person about to leave a difficult conversation.
+
+**Pass:** The prompt chooses a still-image decisive moment: what happened just before, what is about to happen after, the body contact or interrupted action that makes the instant readable, and the gaze or distance that holds the unresolved relationship.
+
+**Fail:** A neutral standing pose with an emotion adjective but no evidence of a before/after moment.
+
+## Case 11: Ambiguous Action
+
+**Input:** A person sits alone at a dining table.
+
+**Pass:** The agent either asks only for a missing detail that changes the action materially, or states a minimal, observable assumption. It does not invent a diagnosis, culture, occupation, trauma, or elaborate backstory. The resulting prompt still gives attention, contact, and a readable action state.
+
+**Fail:** Random gestures added as realism or unsupported psychological history presented as fact.

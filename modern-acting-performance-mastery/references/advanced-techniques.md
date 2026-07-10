@@ -24,6 +24,18 @@ Change the smallest performance layer first:
 Do not repair generic locomotion by adding random fidgets or a long anatomy
 list. For short video, the motion budget is three to five observable anchors.
 
+## Generic Action Without Consequence
+
+**Symptom:** A character touches an object, hears someone speak, sits, reaches,
+or turns, but the body, object, and other people do not change in response.
+
+**Cause:** The prompt names a gesture without attention, contact, force, social
+distance, reaction, or consequence. The model fills the gap with a stock pose.
+
+**Repair:** Preserve the scene and identity. Add the smallest missing causal
+link: attention target, contact point, force or support, social response, and
+one visible consequence. Do not turn a simple action into a long choreography.
+
 ## Context Is Not A Stereotype
 
 Local patterns are hypotheses from observable conditions. Rush hour near rapid

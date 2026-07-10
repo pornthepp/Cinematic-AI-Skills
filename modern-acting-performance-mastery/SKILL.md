@@ -41,6 +41,28 @@ Use local behavior as a hypothesis from observable conditions, never as an
 identity stereotype. A rush-hour location may change pace and route choices,
 but city, culture, age, gender, class, or occupation does not determine one gait.
 
+## Behavior Intelligence Pass
+
+Apply this pass whenever a person, character, or group is visible in an image or
+video prompt—even when the user only names a simple action. The goal is not to
+invent a biography; it is to turn context into observable behavior.
+
+1. **Situation:** What is physically true here—space, time, weather, objects,
+   social rules, pressure, and what changed just before the moment?
+2. **Intent and attention:** What does the person want now, and what are they
+   watching, avoiding, listening for, protecting, or deciding?
+3. **Action family:** Choose the relevant behavior: locomotion, object
+   interaction, social response, waiting, speech/listening, recovery, or a still
+   image moment.
+4. **Physical response:** Specify only the body evidence that follows: contact
+   points, force, weight, distance, gaze, breath, timing, and one consequence.
+5. **Media form:** For video, describe cause-and-effect over time. For a still
+   image, choose a readable decisive moment with a visible just before and just
+   after.
+6. **Uncertainty:** State a minimal assumption or ask only when missing context
+   changes the behavior materially. Do not invent diagnoses, culture, trauma,
+   occupation, or backstory that the brief does not support.
+
 ## Token Discipline
 
 Start here. Read only the reference that matches the task:

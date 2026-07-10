@@ -55,6 +55,13 @@ For video with purposeful human movement, you **must read**
 Carry objective, motion signature, environmental adaptation, and trajectory into
 three to five observable performance anchors.
 
+For any image or video with a visible person, apply the Behavior Intelligence
+Pass: situation, intent, attention, action family, physical response, and one
+consequence. For an image, choose a still-image decisive moment with readable
+just-before and just-after evidence. For video, carry the same cause-and-effect
+through the trajectory. Do not invent backstory when a minimal observable
+assumption is enough.
+
 ## Token Routing
 
 Read only what the task needs:

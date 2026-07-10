@@ -51,6 +51,11 @@ spatial construction. Foreground and vignette are not mandatory and must be
 motivated when used. Avoid a generic dark vignette; shallow focus is not a depth
 strategy by itself, and a clean or open edge remains valid.
 
+When a person is visible, use the acting guide to turn the scene into observable
+behavior: situation, intent, attention, action family, physical response, and a
+consequence. For a still image, choose a decisive moment with readable just
+before and just after evidence instead of an emotion adjective on a neutral pose.
+
 ## Token Discipline
 
 Start here. Read only the reference that matches the task:

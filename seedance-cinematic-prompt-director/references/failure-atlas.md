@@ -16,6 +16,7 @@ and apply the primary repair.
 | Subject frozen / no motion | Prompt described state, not action | Add one physical verb with endpoint |
 | Generic walk / marching gait | Destination, motion signature, and adaptation are missing | Preserve scene and identity; change pace, weight, gaze, and one environmental adaptation |
 | Synchronized crowd | Extras share one loop instead of local objectives | Give clusters different pace bands, destinations, loads, and gap choices |
+| Generic action | Gesture has no attention, contact, reaction, or consequence | Preserve the scene; add the smallest causal link: attention target, contact or distance, and one visible consequence |
 | Glitchy emotion / instant expression | Emotion was rushed, no time to land | Give the key beat at least 2 seconds |
 | Extra limbs or fingers | Dense action + close framing | Reduce action complexity or widen framing |
 | Text/watermark appears | No exclusion constraint | Add `no on-screen text, no watermark` constraint |
@@ -31,6 +32,10 @@ and successful lighting. Change the smallest responsible layer: first objective
 and destination, then pace and weight, then one environmental adaptation. Do not
 add random fidgets or rewrite every joint. Regular cadence remains valid for a
 motivated procession, drill, runway, dance, or requested slow-motion beat.
+
+For object interaction or social response, do not rewrite the whole scene. Change
+the missing causal layer: attention, contact point, force or support, distance,
+reaction, or consequence.
 
 | Symptom | Likely cause | Primary repair |
 |---|---|---|

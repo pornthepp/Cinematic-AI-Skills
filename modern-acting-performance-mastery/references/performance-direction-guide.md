@@ -46,6 +46,37 @@ Direct:
 - Stillness vs restlessness.
 - Touching or avoiding objects.
 
+## Behavior Intelligence Pass
+
+Use this pass for any visible human behavior, not only walking.
+
+### Object Interaction
+
+Object interaction needs contact points, force, weight, attention, and a
+consequence. State which hand or body part contacts the object, what supports
+the load, what resists or yields, and what changes as a result. A cup, phone,
+door, chair, bag, tool, or another person cannot float through an action.
+
+### Social Response
+
+Social response begins with attention: who notices what first, at what distance,
+and what choice follows. Direct reaction through gaze, timing, posture, available
+space, turn-taking, touch, withdrawal, or a deliberate decision not to react.
+Do not give every character the same reaction at the same moment.
+
+### Still-Image Decisive Moment
+
+For a still-image decisive moment, choose the instant that makes the just before
+and just after readable. State the interrupted action, contact, gaze, distance,
+or imbalance that holds the change in one frame. A pose plus an emotion adjective
+is not enough evidence.
+
+### Assumptions And Observable Evidence
+
+When a brief is ambiguous, make one minimal assumption that is observable in the
+frame, or ask a question only if the missing fact changes the behavior
+materially. Do not invent a diagnosis, culture, job, trauma, or hidden history.
+
 ## Context-Responsive Locomotion
 
 Locomotion needs purpose, tempo, weight, attention, and environmental

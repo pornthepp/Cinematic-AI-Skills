@@ -80,6 +80,14 @@ one environmental adaptation, and the motion trajectory into three to five
 observable anchors. Do not default ordinary walking to slow motion, marching,
 or synchronized crowd cycles.
 
+For object interaction, name attention, contact points, force or support, and a
+visible consequence. For social response, name who notices first, distance,
+reaction, and the choice to approach, wait, withdraw, touch, or leave space.
+For a still image, select the decisive moment: what happened just before, what
+is about to happen just after, and the interrupted action, contact, gaze, or
+distance that makes the moment readable. Do not invent unsupported backstory;
+state a minimal observable assumption when context is ambiguous.
+
 ## Core Principle
 
 A prompt is a hierarchy of visible decisions, not a bag of attractive words.
