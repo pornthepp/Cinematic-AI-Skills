@@ -22,7 +22,7 @@ Create a Python script that reads the three target `SKILL.md` files and their na
 
 - [ ] **Step 2: Add representative evaluation cases**
 
-Document four inputs and rubrics: intimate kitchen dialogue close-up, over-the-shoulder confrontation, isolated figure in a wide apartment interior, and a clean product photograph control. Cinematic cases require a physical camera position, three planes, three depth cues, a focus journey, motivated edge framing, and story-bearing environment. The control case must remain clean and must not gain forced occlusion or vignette.
+Document five inputs and rubrics: intimate kitchen dialogue close-up, over-the-shoulder confrontation, isolated figure in a wide apartment interior, an intentionally flat or compressed cinematic frame, and a clean product photograph control. Cinematic cases require a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Layered-depth cases prefer two or more independent depth cues; flat or compressed cases must not receive forced foreground clutter. The control case must remain clean and must not gain forced occlusion or vignette.
 
 - [ ] **Step 3: Confirm the baseline fails**
 
@@ -57,7 +57,7 @@ Add the Narrative Cinematic Mode trigger and exemptions to `SKILL.md`. Insert ca
 
 - [ ] **Step 2: Add concrete vocabulary and decision rules**
 
-Expand the core guide with physical camera placement, motivated foreground occlusion, independent depth cues, focus journey, and edge containment. Explain that shallow depth is not synonymous with cinema and that subtle optical falloff is different from a generic digital vignette.
+Expand the core guide with physical camera placement, motivated foreground occlusion, independent depth strategies, focus journey, and deliberate edge management. Explain that shallow depth is not synonymous with cinema and that subtle optical falloff is different from a generic digital vignette. Separate focus strategy from lens feeling. Correct lens folklore: camera position controls perspective; focal length controls field of view from that position; distance changes made to preserve subject size create expansion or compression. Treat high/low angle meanings as hypotheses supported by blocking, eyeline, scale, performance, and environment.
 
 - [ ] **Step 3: Update workflow and template**
 
@@ -95,11 +95,11 @@ Add a mode decision to the main workflow. For Narrative Cinematic Mode, require 
 
 - [ ] **Step 2: Expand the framework and vocabulary**
 
-Add a cinematic image assembly format containing physical camera position, subject blocking, foreground/subject/background, focus anchor and falloff, lens perspective, and motivated edge containment. Add a compact anti-photography guardrail table.
+Add a cinematic image assembly format containing physical camera position, subject blocking, an explicit depth strategy, focus anchor and behavior, camera-distance and field-of-view intent, and deliberate edge management. Add a compact anti-photography guardrail table.
 
 - [ ] **Step 3: Add troubleshooting for the reported symptom**
 
-Add `Beautiful photograph, not a film frame` with the six diagnostic checks from the design. The first test must change only camera position, blocking, and depth.
+Add `Beautiful photograph, not a film frame` with the diagnostic checks from the design. The first test prioritizes camera position, blocking, and depth strategy, then re-checks dependent eyelines, exposure, scale, and action.
 
 - [ ] **Step 4: Update the prompt brief**
 
@@ -129,7 +129,7 @@ Add an explicit early routing decision. Narrative cinematic stills must open wit
 
 - [ ] **Step 2: Add a cinematic prompt blueprint**
 
-Add a separate ordered blueprint: story moment; physical camera position; blocking; three planes; focus journey; lens-plus-distance; lighting; identity/material; optional color/finish. Keep the existing six-part blueprint for other modes.
+Add a separate ordered blueprint: story moment; physical camera position; blocking; depth strategy; focus journey; camera-distance and field-of-view intent; deliberate edge management; lighting; identity/material; optional color/finish. Keep the existing six-part blueprint for other modes.
 
 - [ ] **Step 3: Add a composition-only refinement pass**
 
@@ -170,7 +170,7 @@ Expected: all three report valid skill structure and frontmatter.
 
 - [ ] **Step 3: Conduct independent prompt reviews**
 
-Give fresh reviewers only the changed skill files and the four evaluation inputs. Require them to report whether each cinematic output contains a physical camera position, three layers, three depth cues, focus journey, motivated edge containment, and story-bearing environment. Require the control output to remain a clean product photograph.
+Give fresh reviewers only the changed skill files and the five evaluation inputs. Require them to report whether each cinematic output contains a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Require them to reject formulaic foreground clutter and to accept motivated flatness or compression. Require the control output to remain a clean product photograph.
 
 - [ ] **Step 4: Fix every important review issue and re-run validation**
 
@@ -182,4 +182,3 @@ Do not accept unresolved contradictions, mandatory-vignette behavior, forced sha
 git add cinematic-camera-composition-director generative-ai-visual-prompt-director gpt-image-2-photoreal-synthesis tests docs
 git commit -m "docs: finalize cinematic composition workflow"
 ```
-

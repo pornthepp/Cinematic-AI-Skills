@@ -31,13 +31,17 @@ Every Narrative Cinematic Mode prompt must make these decisions before surface p
 1. **Story beat:** State the single readable moment and what the audience should feel or understand.
 2. **Camera position:** Place the camera in physical relation to the set and subject, such as outside a doorway, behind a seated character, low beside a table, or across a room through glass.
 3. **Subject-environment blocking:** State where the subject sits or moves within the architecture and how props, people, or boundaries affect the frame.
-4. **Depth plan:** Define foreground, subject plane, and background. At least one layer must carry story information rather than exist as decoration.
+4. **Depth strategy:** Choose layered depth, deep-focus staging, selective shallow focus, compressed space, or intentional flatness. When planes are used, make them carry spatial or story information rather than decoration.
 5. **Focus plan:** Name the focus anchor and describe how clarity falls toward nearer or farther planes. Shallow depth of field alone is insufficient.
-6. **Edge containment:** Use a motivated frame-within-frame, partial occlusion, practical shadow, reflection, or subtle optical edge falloff when it supports the beat. Do not apply a heavy digital vignette by default.
-7. **Lens and distance:** Describe the spatial effect of the lens and camera distance together. A focal-length number without perspective intent is insufficient.
+6. **Edge containment:** Manage the edges deliberately through architecture, occlusion, shadow, reflection, optical falloff, clean negative space, or an intentionally open edge. No visible framing device is required. Do not apply a heavy digital vignette by default.
+7. **Lens and distance:** Describe camera distance and field of view together. Camera position determines perspective; focal length determines field of view from that position. If the camera moves to preserve subject size, the distance change creates expanded or compressed spatial relationships. State the assumed format or full-frame equivalent when millimeter values matter.
 8. **Image hierarchy:** Put composition and spatial relationships before skin, texture, resolution, or beauty language in the assembled prompt.
 
-Use at least three independent depth cues in a cinematic story frame. Valid cues include foreground occlusion, size change across planes, converging architecture, overlap, atmospheric separation, reflection layers, differentiated focus planes, and lighting separation.
+Every cinematic story frame must declare a depth strategy. When layered depth is chosen, prefer two or more independent cues such as overlap, size change, converging architecture, atmospheric separation, reflection layers, differentiated focus planes, or lighting separation. Never add foreground objects, blur, reflections, or edge darkening merely to satisfy a count.
+
+Cinematic does not mean shallow focus, visible foreground, vignette, widescreen framing, or a particular focal length. A frame reads as cinema when camera placement, blocking, timing, and image hierarchy express a story relationship. Depth and flatness are both valid choices. Story information may be spatial rather than object-based: distance, access, separation, eyeline, scale, concealment, or movement can make a plane meaningful. Do not add symbolic props merely to populate it.
+
+Camera-angle associations are hypotheses, not fixed meanings. Do not claim a power shift from camera height alone; support it with blocking, eyeline, scale, performance, or environmental relationship.
 
 ## Anti-Photography Guardrails
 
@@ -72,15 +76,15 @@ For cinematic story images, assemble prompts in this order:
 
 Classify the failure as composition when two or more are true:
 
-- the camera could be moved anywhere without changing the story;
+- several materially different camera positions would preserve the same story meaning;
 - the subject appears placed in front of a background instead of inside a set;
 - foreground, subject plane, and background are not distinguishable;
 - blur is present but no focus journey is described;
-- the frame edges do not participate in attention or story;
+- the frame edges feel uncontrolled or accidental rather than deliberately open, clean, contained, or obstructed;
 - lens choice changes blur but not spatial perspective;
-- cropping the environment away would preserve the entire image meaning.
+- cropping the environment away would preserve the entire image meaning, except when a reaction close-up, insert, or subjective detail intentionally withholds context.
 
-The first repair pass changes only camera position, blocking, and depth plan. Preserve successful identity, action, lighting, and style details.
+The first repair pass prioritizes camera position, blocking, and depth strategy. Preserve successful identity, action, lighting, and style details where possible, then re-check dependent eyelines, exposure, scale, and action continuity.
 
 ## Files To Change
 
@@ -94,7 +98,7 @@ Validation has four layers:
 
 1. Frontmatter and skill structure pass `quick_validate.py`.
 2. A repository contract test confirms all three skills expose the same mode trigger, depth plan, focus plan, and anti-photography guardrails.
-3. Representative prompt cases cover dialogue close-up, over-the-shoulder conversation, wide interior isolation, and a non-cinematic product/portrait control case.
+3. Representative prompt cases cover dialogue close-up, over-the-shoulder conversation, wide interior isolation, an intentionally flat or compressed cinematic frame, and a non-cinematic product/portrait control case.
 4. Independent reviewers inspect the resulting instructions for film-language accuracy, cross-skill consistency, over-constraint, and loopholes that permit generic portrait framing.
 
 ## Non-Goals
@@ -104,4 +108,3 @@ Validation has four layers:
 - No requirement that every shot use shallow depth of field.
 - No requirement that every frame contain foreground clutter or a vignette.
 - No platform folklore, secret tokens, or unsupported camera controls.
-
