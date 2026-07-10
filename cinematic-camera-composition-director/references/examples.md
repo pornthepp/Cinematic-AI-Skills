@@ -18,11 +18,16 @@ the weight of her being the only person awake in a sleeping city.
 **Shot size:** Wide shot through the diner window. Her body is small inside the
 frame, surrounded by empty booths and fluorescent light.
 
-**Camera height and angle:** Eye level, slightly below the window frame. The
-glass creates a natural frame-within-frame. The audience is outside, looking in.
+**Physical camera position:** On the sidewalk, two meters outside the diner
+window, looking across the counter toward her. The glass separates the audience
+from her world.
 
-**Lens feeling:** 35mm. Wide enough to show the empty diner around her, normal
-enough to keep perspective grounded. No distortion.
+**Camera height and angle:** Eye level, slightly below the window frame.
+
+**Camera distance and field of view:** Two meters from the glass with a moderately
+wide field of view, approximately 35mm full-frame equivalent. Camera position
+sets perspective; this field of view includes the empty diner without claiming
+that a focal length guarantees “no distortion.”
 
 **Composition:** She sits frame right at the counter, occupying one-third of the
 image. The left two-thirds are empty stools, napkin holders, a pie case with one
@@ -33,7 +38,12 @@ dominates.
 her face. Outside is dark blue. The window reflects fragments of the street. A
 single neon sign provides an accent of warm red or amber on the glass surface.
 
-**Movement:** Locked off. No movement. The stillness is the point.
+**Depth and focus:** Window reflection plus overlap of stools provide two depth
+cues. Focus anchors on her eyes and holds enough clarity for the empty seats to read.
+
+**Edges:** Window mullion contains the left edge; the right edge stays clean and open.
+
+**Movement:** Locked off. Stillness makes the audience wait with her.
 
 **Continuity note:** If this opens a sequence, the next shot should cut closer —
 medium close-up from inside the diner — to bring the audience across the glass
@@ -42,7 +52,7 @@ barrier and into her space.
 **Final image prompt:**
 
 ```text
-Wide shot through a diner window at night. A woman in her 30s sits alone at the counter, frame right, hunched slightly over a coffee cup. The diner is empty — row of vacant stools, napkin holders, a glass pie case with one remaining slice. Overhead fluorescent lights cast a flat, cold wash. Outside is dark blue-black. A neon sign reflects warm amber on the window glass. The woman's face is partially reflected in the window. 35mm lens feeling, eye level, locked camera, shallow depth on the window surface. The composition emphasizes how much empty space surrounds one person.
+At night, a woman sits alone at a diner counter after the last customer has left. Camera on the sidewalk two meters outside the window, eye level, with a moderately wide field of view around 35mm full-frame equivalent. She occupies frame right; vacant stools recede across the left side, while the glass reflection and stool overlap establish depth. Focus anchors on her eyes and holds enough clarity for the empty seats to read. A window mullion contains the left edge; the right edge remains clean and open. Locked camera. Only after this composition: cold fluorescent wash inside and one warm neon reflection on the glass.
 ```
 
 ---
@@ -64,9 +74,9 @@ Wide shot through a diner window at night. A woman in her 30s sits alone at the 
 | Beat         | Father reads a message on her phone. His expression hardens.                                                 |
 | Viewpoint    | Objective                                                                                                    |
 | Shot size    | Medium close-up on father                                                                                    |
-| Height/angle | Slightly low angle. He still holds power.                                                                    |
-| Lens         | 50mm. Neutral, grounded.                                                                                     |
-| Composition  | Father fills frame left. The kitchen behind him is orderly — his domain. Shallow depth blurs the background. |
+| Height/angle | Slightly low; authority is supported by his steady eyeline, rigid posture, and control of the counter.       |
+| Optics       | Camera across the counter, medium distance, moderate field of view (about 50mm full-frame equivalent).       |
+| Composition  | Father fills frame left. Ordered shelves remain readable behind him; the counter edge blocks access.        |
 | Movement     | Slow push in as he reads. 2-3 inches, barely perceptible.                                                    |
 | Continuity   | His right hand holds the phone. Kitchen window behind him shows late afternoon light.                        |
 
@@ -78,7 +88,7 @@ Wide shot through a diner window at night. A woman in her 30s sits alone at the 
 | Viewpoint    | Objective, shifting toward her subjective state                                                                                                                                                      |
 | Shot size    | Two-shot, medium. Both visible. Kitchen island between them — a barrier.                                                                                                                             |
 | Height/angle | Eye level. Power is contested.                                                                                                                                                                       |
-| Lens         | 35mm. Shows the space between them. The kitchen island reads as a wall.                                                                                                                              |
+| Optics       | Camera near the doorway, medium distance, moderately wide field of view (about 35mm full-frame equivalent), showing the island and distance between them.                                                |
 | Composition  | Father frame left, daughter frame right. The island cuts the frame in half. Knife block, cutting board, and fruit bowl on the island create a domestic still life between two people about to fight. |
 | Movement     | Locked off. Stillness creates tension.                                                                                                                                                               |
 | Continuity   | Same late afternoon light. His hand is now flat on the counter.                                                                                                                                      |
@@ -90,17 +100,17 @@ Wide shot through a diner window at night. A woman in her 30s sits alone at the 
 | Beat         | She does not apologize. She says something that exposes his own hypocrisy. He has no answer.                                                                                                                                                                                |
 | Viewpoint    | Shifting to her subjective dominance                                                                                                                                                                                                                                        |
 | Shot size    | Close-up on father, then cut to medium close-up on daughter                                                                                                                                                                                                                 |
-| Height/angle | Father is now shot from slightly high angle — he has lost authority. Daughter is shot from slightly low angle — she has taken control.                                                                                                                                      |
-| Lens         | 85mm on father's close-up. Compression isolates him. 50mm on daughter — she is grounded and clear.                                                                                                                                                                          |
+| Height/angle | Slightly high on father, supported by his dropped eyeline and retreat behind the island; slightly low on daughter, supported by her upright posture, direct eyeline, and step into open space.                                                                                 |
+| Optics       | Father: farther camera position with narrow field of view (about 85mm full-frame equivalent) compresses him against the cabinets. Daughter: medium distance with moderate field of view (about 50mm full-frame equivalent) retains her relation to the window and island.       |
 | Composition  | Father close-up: he is frame center but his eyes drop. The background is now soft and undefined — his control of the kitchen space has dissolved. Daughter medium close-up: she stands straighter, frame center, the kitchen window behind her catches the last warm light. |
 | Movement     | Static on both. The cut is the movement.                                                                                                                                                                                                                                    |
 | Continuity   | Light has shifted slightly warmer as the scene ends. His hand has moved off the counter.                                                                                                                                                                                    |
 
-**Sequence logic:** The camera starts favoring the father (low angle, medium
-close-up, orderly background), passes through neutral territory (eye-level
-two-shot with a barrier), and ends favoring the daughter (she gets the low
-angle, the warm light, the grounded lens). Power is transferred through camera
-height, lens choice, and background treatment — not through dialogue alone.
+**Sequence logic:** The father begins with a steady eyeline, rigid posture, and
+control of the counter. The island makes the conflict spatial. He then retreats
+and drops his gaze while she steps into open space and holds eye contact. Angle,
+camera position, blocking, scale, performance, and environment work together;
+no angle or focal length carries the power shift alone.
 
 ---
 
@@ -128,12 +138,55 @@ height, lens choice, and background treatment — not through dialogue alone.
 **Revised shot:**
 
 ```text
-Low-angle wide shot from ground level. A man in a dust-covered coat walks toward camera along a straight dirt road. His stride is steady but heavy — boots dragging slightly, shoulders forward. Late afternoon sun sits directly behind him at 15 degrees above horizon, creating a long shadow stretching toward camera. Rim light outlines his silhouette and catches dust particles in the air. His face is underexposed, just readable. The road stretches to a vanishing point behind him. Flat farmland on both sides, no buildings. 24mm lens feeling — the road appears to stretch forever. Locked camera, no movement. The man grows larger in frame as he approaches.
+Ground-level wide shot from a camera placed one meter ahead of a man on the centerline of a straight dirt road. He walks toward camera with boots dragging and shoulders pitched forward. The close camera position expands the distance between his body and the vanishing point; a wide field of view around 24mm full-frame equivalent keeps the road and flat farmland visible. Focus holds from his face to the road markers; both frame edges stay clean and open. Locked camera. Late afternoon sun sits behind him at 15 degrees above the horizon, creating a long shadow toward camera; rim light catches the dust and his face remains barely readable.
 ```
 
 **What changed:** Every vague word became a visible instruction. The camera has
-a reason (ground level = his weight and exhaustion read through the walk). The
-lens has a reason (24mm stretches the road to emphasize distance traveled). The
+a reason (ground level lets his weight and exhaustion read through the walk).
+The close camera position expands apparent distance; the 24mm full-frame-
+equivalent field of view includes the road rather than stretching it by itself. The
 lighting has physics (sun position, shadow direction, rim light, underexposed
 face). The performance has behavior (heavy stride, dragging boots, shoulders
 forward) instead of "dramatically."
+
+---
+
+## Example 4: Beautiful Portrait, Not A Film Frame
+
+### User Input
+
+> Keep this woman's identity, wardrobe, and soft window light, but make the
+> beautiful centered portrait feel like a film frame from a story.
+
+### Before
+
+```text
+Portrait of the same woman, centered and looking at camera, soft window light,
+shallow depth of field, dark vignette, creamy bokeh, cinematic.
+```
+
+**Diagnosis:** Identity and light are useful, but the centered crop, generic
+background, automatic shallow blur, and dark vignette contain no story event or
+subject-environment relationship. The environment could be cropped away without
+changing meaning.
+
+### After
+
+```text
+Moments after hearing the elevator stop, the same woman freezes while sliding a
+sealed envelope beneath an apartment door. Preserve her identity, wardrobe, and
+soft window light. Camera is inside the neighboring room, one meter behind the
+half-open kitchen doorway and three meters across from her, using a moderately
+narrow field of view around 65mm full-frame equivalent. She kneels in the hall at
+frame right; the door threshold blocks her escape path while the envelope bridges
+her hand and the unseen person outside. Door overlap and the scale change from
+counter edge to her body create layered depth. Focus anchors on the envelope and
+transitions to her listening eye when the elevator bell sounds. The doorway
+contains the left edge; the corridor side remains clean and open. No dark vignette.
+```
+
+**Repair logic:** Identity, wardrobe, and lighting stay fixed. Only spatial
+variables change: physical camera position, subject-environment blocking, two
+independent depth cues, focus behavior, camera distance plus field-of-view intent,
+and deliberate edges. The result is a specific story moment rather than a portrait
+decorated with shallow blur.

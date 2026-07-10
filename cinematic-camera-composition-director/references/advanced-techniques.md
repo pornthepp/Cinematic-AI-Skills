@@ -15,9 +15,9 @@ spatial awareness and emotional modulation.
 **Why it happens:** Medium shots feel safe — they show enough context and enough
 expression. Directors and AI alike default to them.
 
-**Fix:** Plot your sequence on a shot-size graph before writing prompts. A
-healthy sequence alternates between at least 3 shot sizes. If the graph is a
-flat line, you have a problem.
+**Fix:** Plot shot size against each story beat before writing prompts. Vary size
+only when the change reveals information or changes audience distance. A sequence
+may use one size deliberately; three different sizes are not a health rule.
 
 | Sequence Beat  | Wrong (Flat) | Fixed (Varied)                                      |
 | -------------- | ------------ | --------------------------------------------------- |
@@ -49,7 +49,8 @@ subject:
 | Handheld        | Embody, destabilize, participate           | The audience is inside the chaos.                                  |
 | Static          | Observe, endure, refuse to look away       | The scene must be witnessed without editorial comment.             |
 
-If you cannot name the verb, lock the camera off. A static shot is never wrong.
+If you cannot name the verb, test a locked camera first. Static is still a choice
+and can be wrong when it hides information, weakens performance, or breaks the beat.
 
 ### The Continuity Break Nobody Mentions
 
@@ -113,13 +114,9 @@ describing it.
 
 ### 3. Informational Hierarchy (What the audience reads first)
 
-The eye moves through a frame in a predictable order:
-
-1. Highest contrast area (brightest or most saturated element).
-2. Human faces and eyes.
-3. Text or recognizable symbols.
-4. Motion (in video).
-5. Everything else.
+Attention is probabilistic, not a predictable eye order. Contrast, faces, text,
+motion, scale, placement, focus, and viewer goals compete. Test the intended
+hierarchy rather than assuming one universal sequence.
 
 **Practical application:** If the audience should notice the knife on the table
 before they notice the character's expression, the knife needs to be in a
@@ -138,29 +135,32 @@ the camera, small against the landscape."
 
 ## Lens Psychology Beyond Focal Length
 
-Film-school teaching: wide lens = distortion, telephoto = compression. This is
-accurate but insufficient. Lens choice communicates psychological state:
+Lens labels are incomplete without camera position and capture format. Physical
+camera position determines perspective; focal length determines field of view.
+Moving the camera to preserve subject size creates expanded or compressed spatial
+relationships. The following millimeter ranges are full-frame equivalents.
 
 ### Wide Lens (18-28mm equivalent)
 
-**Psychological effect:** The world presses in on the subject. Space is
-exaggerated. Distances feel larger. Proximity feels threatening because the wide
-lens makes close objects loom.
+**Possible effect:** From a close camera position, nearby objects loom and spatial
+separation expands. The effect comes from position; the wide field of view lets
+that relationship remain in frame.
 
 **When to use for non-obvious reasons:**
 
 - A character who feels the world is too big for them (not just wide shots of
   landscapes — also a child in a wide shot of an adult-scaled room).
-- A character whose reality is distorted (intoxication, psychosis, fever). The
-  wide-lens distortion at edges mirrors perceptual distortion.
+- A character whose perception is unstable, when close placement, edge stretching,
+  performance, and production design support that reading.
 - Claustrophobic spaces that should feel even more claustrophobic — a wide lens
-  in a small room makes the walls curve inward.
+  can include enclosing walls from a close position. Straight walls stay straight
+  with a rectilinear lens unless projection, lens distortion, or geometry bends them.
 
 ### Telephoto (85-200mm equivalent)
 
-**Psychological effect:** The world is compressed. Background and foreground
-collapse together. The subject is isolated from the environment because depth is
-flattened.
+**Possible effect:** From a farther camera position chosen to preserve subject
+size, apparent distance is compressed and layers can feel crowded. The narrower
+field of view selects a smaller slice of that relationship.
 
 **When to use for non-obvious reasons:**
 
@@ -174,8 +174,9 @@ flattened.
 
 ### Normal Lens (35-50mm equivalent)
 
-**Psychological effect:** Reality. The image matches human vision. There is no
-editorial comment from the lens.
+**Possible effect:** A familiar field of view for the chosen format and viewing
+conditions. It does not literally match human vision and is not neutral by itself;
+position, framing, blocking, and performance still editorialize the image.
 
 **When to use for non-obvious reasons:**
 
@@ -193,14 +194,15 @@ movement IS composition.
 
 ### Power Through Position
 
-Where a character stands in the frame communicates power before any dialogue:
+Where a character stands contributes a hypothesis about power when eyeline,
+blocking, scale, performance, and environment support it:
 
 - **Center frame:** Authority, confrontation, ritual.
 - **Frame edge:** Marginalization, escape, instability.
 - **Foreground (large):** Dominance, threat, intimacy.
 - **Background (small):** Vulnerability, distance, insignificance.
-- **Higher in frame:** Power, judgment, observation.
-- **Lower in frame:** Submission, exhaustion, supplication.
+- **Higher/lower in frame:** A geometric relation whose meaning depends on
+  eyeline, architecture, scale, posture, and the other character's position.
 
 ### Power Transfer Through Movement
 
@@ -210,8 +212,9 @@ When power shifts in a scene, the blocking should shift too:
 - The character who was background moves to foreground.
 - The character who was sitting stands. The one standing sits.
 
-**The best scenes change the composition through character movement, not camera
-movement.** The camera observes the power transfer; the actors create it.
+Some scenes change composition through character movement, some through camera
+movement, and some through both. Choose the mechanism that makes the power
+transfer clearest without turning it into a universal ranking.
 
 ### The Walk-and-Talk Trap
 
