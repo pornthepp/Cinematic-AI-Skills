@@ -6,7 +6,7 @@ Worked examples showing input and full output.
 
 ### User Input
 
-> A tired Bangkok office worker reaches a station during evening rush hour.
+> A tired office worker reaches a station during evening rush hour.
 > Photorealistic, but make it look like a film frame rather than a portrait.
 
 ### Output

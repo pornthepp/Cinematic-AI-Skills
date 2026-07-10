@@ -33,7 +33,7 @@
 - [ ] Add the contract and require the performance direction guide for physical-action or AI-video tasks.
 - [ ] Add locomotion, motion signature, environment-response, crowd-flow, variation-with-cause, trajectory, and physical support rules.
 - [ ] Add anti-robotic and anti-stereotype failure diagnosis.
-- [ ] Add worked Bangkok rush-hour correction and motivated slower exception.
+- [ ] Add worked rush-hour transit correction and motivated slower exception.
 - [ ] Update the template with context pressure, destination, personal baseline, motion signature, adaptation, variation, and trajectory fields.
 - [ ] Run the contract test, skill validator, and `git diff --check`; commit with `feat: add context-responsive performance direction`.
 

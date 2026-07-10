@@ -8,7 +8,7 @@ They are patterns, not universal command syntax.
 **Weak direction:**
 
 ```text
-Cinematic portrait of a tired office worker in Bangkok after work, shallow depth
+Cinematic portrait of a tired office worker after work, shallow depth
 of field, 50mm lens, moody background, subtle vignette.
 ```
 

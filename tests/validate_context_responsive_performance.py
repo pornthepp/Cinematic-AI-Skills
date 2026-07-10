@@ -63,7 +63,7 @@ def validate() -> list[str]:
         ("acting guide", "physical support", ("planted", "weight transfer", "foot")),
         ("acting advanced", "generic locomotion diagnosis", ("generic locomotion", "marching", "metronomic")),
         ("acting advanced", "motion budget", ("motion budget", "three to five", "observable anchors")),
-        ("acting examples", "Bangkok correction", ("bangkok", "rush hour", "commuter", "nobody marches")),
+        ("acting examples", "rush-hour correction", ("rush hour", "commuter", "nobody marches")),
         ("acting examples", "motivated slower exception", ("delaying arrival", "slower", "objective")),
         ("acting template", "context fields", ("destination", "personal baseline", "motion signature", "environmental adaptation", "trajectory")),
         ("seedance entry", "required acting route", ("must read", "performance-direction-guide.md", "purposeful human movement")),

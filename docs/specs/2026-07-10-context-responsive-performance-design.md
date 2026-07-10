@@ -6,7 +6,7 @@ Make acting and AI-video prompts produce behavior that responds to place, time, 
 
 ## Root Cause
 
-The acting skill converts emotion into objectives, tactics, gaze, breath, tempo, and posture, but it does not contain a locomotion model or a required environment-response pass. Video prompts can therefore specify `walks through Bangkok after work` while leaving pace, destination pressure, path negotiation, momentum, and crowd interaction undefined. A video model fills those gaps with a familiar, smooth, evenly timed walking prior.
+The acting skill converts emotion into objectives, tactics, gaze, breath, tempo, and posture, but it does not contain a locomotion model or a required environment-response pass. Video prompts can therefore specify `walks after work` while leaving pace, destination pressure, path negotiation, momentum, and crowd interaction undefined. A video model fills those gaps with a familiar, smooth, evenly timed walking prior.
 
 ## Context-Responsive Performance Contract
 
@@ -34,7 +34,7 @@ For AI-video prompts, compress the direction to three to five high-value observa
 
 ## Cultural And Social Context
 
-Use local knowledge as a hypothesis grounded in observable conditions, not as an identity stereotype. `Bangkok commuter at evening rush hour` can support brisk, destination-focused movement near transit, dense gap negotiation, heat or rain responses, phone or bag handling, and fast recovery after obstruction. It does not mean every Bangkok resident moves quickly.
+Use local knowledge as a hypothesis grounded in observable conditions, not as an identity stereotype. A commuter near transit at evening rush hour can support brisk, destination-focused movement, dense gap negotiation, weather responses, phone or bag handling, and fast recovery after obstruction. It does not mean every resident of a city moves quickly.
 
 Allow individual exceptions based on the character and moment: a tired worker, tourist, older adult, injured person, parent with a child, food vendor carrying a load, or someone deliberately delaying arrival may move differently in the same place. When exact local behavior matters and evidence is unavailable, phrase it as an assumption or ask for context instead of inventing certainty.
 
@@ -51,13 +51,13 @@ Reject unintended defaults such as:
 - random micro-gestures disconnected from objective or environment;
 - a long list of body-part instructions that exceeds the clip's motion budget.
 
-## Bangkok Rush-Hour Example
+## Rush-Hour Transit Example
 
 A useful direction states the character's destination pressure and visible adaptations:
 
 > He leaves the office crowd heading toward the station at a brisk commuter pace, torso inclined slightly into his route and steps compact enough to change lanes. His gaze alternates between the opening ahead and the station entrance rather than sightseeing. He keeps one hand on his shoulder-bag strap, so the free arm swings more than the loaded side. When two pedestrians narrow the gap, he shortens two steps, slips behind them without stopping, then returns to his previous pace. Nearby commuters move in the same general flow but at different speeds and with different destinations; nobody marches in sync.
 
-This is one plausible behavior under stated conditions, not a universal description of Bangkok residents.
+This is one plausible behavior under stated conditions, not a universal description of people in a city.
 
 ## Integration Scope
 
@@ -69,7 +69,7 @@ This is one plausible behavior under stated conditions, not a universal descript
 
 Use contract checks plus behavior cases:
 
-- Bangkok commuter at evening rush hour: brisk and adaptive, not marching or slow ceremonial.
+- Commuter near transit at evening rush hour: brisk and adaptive, not marching or slow ceremonial.
 - Relaxed weekend walker in the same city: unhurried without becoming slow motion.
 - Worker carrying a load: asymmetric but physically supported movement.
 - Crowded transit platform: varied crowd flow without clone synchronization.

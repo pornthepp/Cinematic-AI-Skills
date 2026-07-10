@@ -2,15 +2,15 @@
 
 Worked examples showing input and full output.
 
-## Fixing A Generic Bangkok Rush-Hour Walk
+## Fixing A Generic Rush-Hour Transit Walk
 
 ### User Input
 
-> A Bangkok office worker walks through the city after work. Make it realistic.
+> An office worker walks toward a transit station after work. Make it realistic.
 
 ### Problem
 
-`Walks through Bangkok` leaves destination, pace, weight, attention, obstacles,
+`Walks after work` leaves destination, pace, weight, attention, obstacles,
 and crowd response undefined. A video model may choose slow ceremonial steps,
 upright marching posture, an identical stride loop, or synchronized commuters.
 
@@ -29,7 +29,7 @@ carry different loads, and choose different gaps; nobody marches in sync.
 ```
 
 The behavior comes from rush hour, destination pressure, load, and crowd
-geometry. It is not a claim that all Bangkok residents walk this way.
+geometry. It is not a universal rule for people in a city.
 
 ### Motivated Slower Exception
 

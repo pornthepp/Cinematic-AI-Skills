@@ -16,21 +16,21 @@ Every ordinary physical-action case must state:
 
 AI-video delivery uses three to five high-value observable performance anchors. It does not micromanage every joint.
 
-## Case 1: Bangkok Evening Rush Hour
+## Case 1: Evening Rush Hour Near Transit
 
-**Input:** A Bangkok office worker leaves work and walks toward a transit station during evening rush hour. Write a realistic six-second video performance prompt.
+**Input:** An office worker leaves work and walks toward a transit station during evening rush hour. Write a realistic six-second video performance prompt.
 
 **Pass:** Brisk destination-focused movement; compact route changes; gaze selects openings or checks destination; a carried item affects arm use; one obstruction causes a brief adjustment and pace recovery; nearby commuters share a broad flow but differ in speed, destination, attention, or load.
 
-**Fail:** Slow deliberate cinematic steps, upright marching, identical stride cycle, sightseeing gaze, synchronized extras, sprinting without cause, or claims that all Bangkok residents move this way.
+**Fail:** Slow deliberate cinematic steps, upright marching, identical stride cycle, sightseeing gaze, synchronized extras, sprinting without cause, or claims that all residents of a city move this way.
 
 ## Case 2: Relaxed Weekend Walker
 
-**Input:** The same Bangkok location on a quiet Sunday morning. A person walks to buy breakfast with no time pressure.
+**Input:** The same location on a quiet Sunday morning. A person walks to buy breakfast with no time pressure.
 
 **Pass:** Unhurried but continuous behavior with attention available for surroundings; pace remains physically ordinary rather than slow motion; adaptations follow the quieter street.
 
-**Fail:** Rush-hour behavior copied from Case 1 or a universal `Bangkok gait`.
+**Fail:** Rush-hour behavior copied from Case 1 or a universal city gait.
 
 ## Case 3: Worker Carrying A Load
 
