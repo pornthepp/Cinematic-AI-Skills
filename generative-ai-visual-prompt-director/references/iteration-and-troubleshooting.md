@@ -23,6 +23,9 @@ it when exploring alternatives.
 | --- | --- | --- |
 | Subject identity drifts | Weak or competing identity anchors | Reduce decorative detail; repeat only stable visible traits and test one identity reference |
 | Composition is ignored | Subject, environment, and camera compete | Move framing and spatial relationship earlier; remove secondary action |
+| Beautiful photograph, not a film frame | Camera position, blocking, and depth strategy are optional or late | Move the story beat and physical camera position first; define blocking, depth strategy, focus plan, and edge management before surface polish |
+| Generic walk or marching gait | Purpose, pace, weight, and adaptation are missing | Preserve identity and scene; add destination, motion signature, and one environmental response |
+| Synchronized crowd | Extras share one loop | Give clusters different pace bands, destinations, attention targets, loads, and gap choices |
 | Image looks generic | Mood words lack visible evidence | Replace adjectives with light source, materials, weather, gesture, and production details |
 | Too many objects appear | Loose lists imply equal importance | Name one hero subject and assign each supporting object a location or function |
 | Hands or prop contact fail | Interaction is physically ambiguous | Simplify the pose; describe which hand, grip, contact point, and visible angle |
@@ -44,9 +47,17 @@ Do not replace the entire prompt at once. Edit the smallest responsible layer:
 - **Light:** source, direction, hardness, color relationship, exposure priority
 - **Surface:** material, wear, moisture, texture scale, reflection behavior
 - **Story:** emotion shown through posture, gaze, distance, or environment
+- **Performance:** objective, context-relative pace, weight, gaze, adaptation,
+  and trajectory; keep three to five anchors for short video
 - **Continuity:** immutable anchors and permitted changes
 
 ## Exclusions And Negative Instructions
+
+When an image is attractive but reads as portrait photography, prioritize a
+composition-only repair: physical camera position, subject-environment blocking,
+depth strategy, focus plan, and deliberate edge management. Then re-check
+dependent eyelines, exposure, scale, and action. Preserve successful identity,
+wardrobe, lighting, and material detail where possible.
 
 Use exclusions only for a recurring, visible failure. Write the positive target
 first, then add a short exclusion. Do not use a long exclusion list to compensate

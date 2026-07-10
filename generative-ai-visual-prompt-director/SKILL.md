@@ -8,6 +8,53 @@ license: Complete terms in ../LICENSE.txt
 
 Turn a visual brief into a concrete production direction. Default to durable visual language; add platform-specific controls only when the user requests a known target and the controls are verified.
 
+## Narrative Cinematic Mode
+
+Activate Narrative Cinematic Mode for a film still, cinematic frame, movie
+scene, story moment, or storyboard frame.
+Required: read and follow `references/visual-prompt-framework.md` before
+producing a prompt in Narrative Cinematic Mode.
+
+For hybrid requests, intended image function decides. A story beat plus a
+subject-environment relationship makes Narrative Cinematic Mode win over
+portrait, editorial, or product defaults. Subject category alone does not decide
+the mode. Preserve ordinary portrait and headshot workflows, clean editorial
+workflows, and ordinary product workflows when scene construction is not asked.
+
+Resolve spatial decisions before surface polish:
+
+- **Physical camera position:** locate the camera relative to subject and set.
+- **Subject-environment blocking:** place the subject within architecture and
+  state how people, props, boundaries, or open space affect the action.
+- **Depth strategy:** choose layered depth, deep focus, selective shallow focus,
+  compressed space, or intentional flatness.
+- **Focus plan:** name the focus anchor and focus behavior separately from lens.
+- **Lens and distance:** state camera distance and field of view together.
+- **Edge management:** deliberately choose contained, clean, open, obstructed,
+  reflected, or optically falling edges.
+
+For an extreme close-up (ECU), insert, reaction detail, or subjective fragment,
+use a compact contract: story beat, physical camera relationship, focus anchor,
+and deliberate crop or edge logic. Mark withheld spatial context as intentional.
+Do not supply foreground clutter or a fake background.
+
+## Reference Role Precedence
+
+Assign identity, content, composition, pose, or style roles.
+An identity-only portrait reference does not lock or force its crop, composition, camera, background, or lens.
+A composition reference controls layout only when explicitly labeled or assigned for composition.
+
+In Narrative Cinematic Mode, apply the anti-portrait guardrail: avoid portrait of
+or editorial photo of as the opening phrase. Open with the story event and
+spatial construction. Foreground, vignette, shallow focus, widescreen framing,
+and a focal-length number are not mandatory cinematic devices. Avoid a generic
+dark vignette; a clean or open edge remains valid.
+
+For video with purposeful human movement, you **must read**
+../modern-acting-performance-mastery/references/performance-direction-guide.md.
+Carry objective, motion signature, environmental adaptation, and trajectory into
+three to five observable performance anchors.
+
 ## Token Routing
 
 Read only what the task needs:
@@ -27,7 +74,10 @@ Route specialist-only requests instead of duplicating them: [camera and composit
 1. Identify output mode: still image, single video shot, sequence, or prompt review.
 2. Extract intent, subject/action, environment, composition, lighting, color, material, mood, references, and hard constraints. Ask only when missing information would materially change the result; otherwise state assumptions.
 3. Resolve conflicts. Apply the Ref-over-Text rule: ensure the text prompt does not contradict or redundantly repeat details already present in active reference images. Prioritize identity and required content before style detail.
-4. For video, add initial state, motion, camera behavior, timing, continuity, and end state. For images, emphasize spatial arrangement and the decisive moment.
+4. For video, add initial state, motion, camera behavior, timing, continuity, end
+   state, and context-responsive performance when people move. For cinematic
+   images, place the decisive story moment and spatial construction before
+   material or style detail.
 5. Write one coherent master prompt using observable visual instructions, not tag soup or vague praise words.
 6. Add exclusions as concise risk controls. Adapt syntax only for a verified target.
 7. When refining, change one failing variable at a time and preserve successful elements.

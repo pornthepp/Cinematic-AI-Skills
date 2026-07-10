@@ -3,6 +3,37 @@
 These examples show the same discipline across different platform families.
 They are patterns, not universal command syntax.
 
+## Narrative Still: Beautiful Portrait To Film Frame
+
+**Weak direction:**
+
+```text
+Cinematic portrait of a tired office worker in Bangkok after work, shallow depth
+of field, 50mm lens, moody background, subtle vignette.
+```
+
+The subject is described, but the camera could be anywhere and the environment
+does not affect the moment.
+
+**Rebuilt direction:**
+
+```text
+At evening rush hour, an office worker reaches the station entrance just as the
+crowd closes across his route. The camera watches from waist height beside a
+newsstand, several meters across the walkway, so the passing flow overlaps him
+without hiding his destination. He holds frame right and angles his body toward
+the opening ahead; the station stairs and converging pavement seams carry the
+eye deeper into frame. Layered-depth strategy: a soft newsstand edge near lens,
+the worker and crossing commuters on the subject plane, readable station signs
+beyond. Focus holds on his face and upper body while nearby passers soften but
+remain legible as obstacles. Normal field of view from an observational camera
+distance. The left edge stays open toward the gap he is trying to reach; no dark
+vignette.
+```
+
+The second prompt establishes story, physical camera position, blocking, depth,
+focus, and edge logic before surface treatment.
+
 ## Example 1: Product Image Across Two Families
 
 ### Request

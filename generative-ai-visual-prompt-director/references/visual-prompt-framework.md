@@ -3,6 +3,83 @@
 Use this framework to turn a visual brief into a clear, platform-neutral prompt.
 Use [visual-language.md](visual-language.md) when choosing exact visual terms.
 
+## Narrative Cinematic Spatial Contract
+
+Use this contract before surface, texture, color, or style detail.
+
+### Physical Camera Position
+
+State the physical camera position relative to subject and set, such as outside
+a doorway, beside a table, behind glass, low near the floor, or across a room.
+Shot size alone does not locate the camera.
+
+### Subject-Environment Blocking
+
+Use subject-environment blocking: place the character or product within
+architecture and state how a person, prop, boundary, route, or open space shapes
+the action and frame. The subject belongs inside a set, not in front of a generic
+background.
+
+### Depth Strategy
+
+Choose a depth strategy: layered depth, deep-focus staging, selective shallow focus, compressed space, or intentional flatness.
+When layered depth is chosen, require at least two independent depth cues.
+Never add or invent foreground clutter, an object, occlusion, or a layer merely to satisfy a count.
+
+### Focus Strategy
+
+Name the focus anchor and state what remains readable, what clarity falls toward,
+or whether focus transitions. Focus strategy is separate from lens choice.
+Shallow depth of field alone is insufficient as a depth strategy and is not a
+cinema marker.
+
+### Camera Distance And Field Of View
+
+Camera position determines perspective; focal length determines field of view
+from that position. State camera distance and field of view together. When the
+camera distance changes to preserve subject size, that distance change creates
+expanded or compressed spatial relationships. Qualify millimeter values by
+format or full-frame equivalent.
+
+### Edge Management
+
+Choose deliberate edge management: architecture, occlusion, reflection, shadow,
+subtle optical falloff, clean negative space, or an intentionally open edge. A
+clean, open, or unobstructed edge can be correct.
+No visible framing device is required.
+Do not default to or force a vignette, foreground object, or occlusion.
+Avoid a generic dark vignette.
+
+### Compact Contract
+
+For an extreme close-up (ECU), insert, reaction detail, or subjective fragment,
+use a compact contract: story beat, physical camera relationship, focus anchor,
+and deliberate crop or edge logic. Mark withheld spatial context as intentional.
+Do not supply foreground clutter or a fake background.
+
+### Reference Role Precedence
+
+Assign each reference one role: identity, content, composition, pose, or style.
+An identity-only portrait reference does not lock or force its crop, composition,
+camera, background, or lens. A composition reference controls layout only when
+explicitly assigned for composition.
+
+### Angle And Device Guardrails
+
+Camera-angle associations are hypotheses, not fixed meanings. Support them with
+blocking, eyeline, scale, performance, or environment; angle alone does not prove
+power or weakness. Cinematic does not mean shallow focus, visible foreground,
+vignette, widescreen framing, or a particular focal length. Foreground and
+vignette are not mandatory and must be motivated when used.
+
+## Context-Responsive Human Performance
+
+For video with purposeful human movement, read the modern acting performance
+direction guide. Carry objective and destination, a concise motion signature,
+one environmental adaptation, and the motion trajectory into three to five
+observable anchors. Do not default ordinary walking to slow motion, marching,
+or synchronized crowd cycles.
+
 ## Core Principle
 
 A prompt is a hierarchy of visible decisions, not a bag of attractive words.

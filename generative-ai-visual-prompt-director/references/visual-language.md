@@ -54,6 +54,22 @@ status, danger, or emotional contrast.
 
 ## Composition
 
+### Cinematic Scene Versus Photographic Subject
+
+A cinematic scene is not created by shallow blur or a widescreen label. Give the
+camera a physical position, block the subject inside the environment, choose a
+depth strategy, name the focus anchor, and manage the edges deliberately.
+
+Layered depth may use foreground, subject plane, and background, but intentional
+flatness, compressed space, a clean close-up, or an open edge can be equally
+cinematic when they express the beat. Use foreground occlusion, reflection, or
+vignette only when it changes story access or attention.
+
+For purposeful human movement, describe context-relative pace, weight, gaze, and
+one adaptation rather than only naming the action. A crowd should share broad
+flow while retaining different destinations, pace bands, loads, and local gap
+choices.
+
 ### Shot Size
 
 | Choice | Best for | Risk |
