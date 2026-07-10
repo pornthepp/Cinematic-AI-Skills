@@ -24,9 +24,11 @@ Activate this mode when the request asks for a film still, cinematic frame, movi
 
 Do not activate it automatically for studio portraits, headshots, product images, typography, catalog images, or clean editorial photographs unless the user also asks for cinematic scene construction.
 
+Route hybrid requests by intended image function, not by subject category. Narrative Cinematic Mode wins when the request contains a readable story beat plus a subject-environment relationship, even if the hero is a person or product. Portrait, editorial, or product mode wins when `cinematic` only describes finish, lighting, polish, or mood without scene construction. Ask one clarifying question only when the intended function would materially change the frame.
+
 ## Shared Composition Contract
 
-Every Narrative Cinematic Mode prompt must make these decisions before surface polish:
+Every Narrative Cinematic Mode entry point must expose these decisions before surface polish. A routed reference may add detail, but the entry point must not hide the contract in a file that its workflow does not require the agent to read.
 
 1. **Story beat:** State the single readable moment and what the audience should feel or understand.
 2. **Camera position:** Place the camera in physical relation to the set and subject, such as outside a doorway, behind a seated character, low beside a table, or across a room through glass.
@@ -36,6 +38,8 @@ Every Narrative Cinematic Mode prompt must make these decisions before surface p
 6. **Edge containment:** Manage the edges deliberately through architecture, occlusion, shadow, reflection, optical falloff, clean negative space, or an intentionally open edge. No visible framing device is required. Do not apply a heavy digital vignette by default.
 7. **Lens and distance:** Describe camera distance and field of view together. Camera position determines perspective; focal length determines field of view from that position. If the camera moves to preserve subject size, the distance change creates expanded or compressed spatial relationships. State the assumed format or full-frame equivalent when millimeter values matter.
 8. **Image hierarchy:** Put composition and spatial relationships before skin, texture, resolution, or beauty language in the assembled prompt.
+
+For an extreme close-up, insert, reaction detail, or subjective fragment that intentionally withholds context, use a compact contract: story beat, physical camera relationship, focus anchor, and deliberate crop or edge logic. Declare the omitted spatial context as intentional instead of inventing foreground clutter or a fake background.
 
 Every cinematic story frame must declare a depth strategy. When layered depth is chosen, prefer two or more independent cues such as overlap, size change, converging architecture, atmospheric separation, reflection layers, differentiated focus planes, or lighting separation. Never add foreground objects, blur, reflections, or edge darkening merely to satisfy a count.
 
@@ -58,6 +62,10 @@ For Narrative Cinematic Mode, reject unintended defaults such as:
 
 These are not universal bans. They remain valid when the story beat or non-cinematic image mode requires them.
 
+## Reference Role Precedence
+
+Assign every reference one or more explicit roles: identity, content, composition, pose, or style attributes. An identity-only portrait reference controls identity but does not force its centered crop, clean background, lens perspective, or portrait composition into a newly requested cinematic scene. A composition reference controls layout only when it is labeled for composition. Preserve physical identity and required content while allowing camera position, blocking, depth strategy, focus, and edge management to follow the cinematic brief.
+
 ## Prompt Assembly Order
 
 For cinematic story images, assemble prompts in this order:
@@ -65,11 +73,11 @@ For cinematic story images, assemble prompts in this order:
 1. decisive story moment and visible action;
 2. physical camera position and viewpoint;
 3. subject blocking and environment relationship;
-4. foreground, subject plane, and background;
+4. declared depth strategy; when layered depth is chosen, foreground, subject plane, and background;
 5. focus anchor, focus falloff, lens perspective, and framing;
 6. motivated lighting;
 7. material and identity details;
-8. color or finish only when requested;
+8. color or finish after composition, when it helps the requested result;
 9. concise exclusions for recurring failure risks.
 
 ## Diagnostic: Beautiful Photograph, Not A Film Frame
@@ -89,17 +97,18 @@ The first repair pass prioritizes camera position, blocking, and depth strategy.
 ## Files To Change
 
 - Camera skill: `SKILL.md`, `references/shot-composition-guide.md`, `references/camera-workflow.md`, `references/advanced-techniques.md`, `references/examples.md`, `templates/shot-card.md`
-- Platform-neutral visual skill: `SKILL.md`, `references/visual-prompt-framework.md`, `references/visual-language.md`, `references/iteration-and-troubleshooting.md`, `templates/visual-prompt-brief.md`
-- GPT Image skill: `SKILL.md`, `references/photoreal-prompt-framework.md`, `references/visual-refinement-loop.md`, `templates/image-prompt.md`
+- Platform-neutral visual skill: `SKILL.md`, `references/visual-prompt-framework.md`, `references/visual-language.md`, `references/iteration-and-troubleshooting.md`, `references/examples.md`, `templates/visual-prompt-brief.md`
+- GPT Image skill: `SKILL.md`, `references/photoreal-prompt-framework.md`, `references/visual-refinement-loop.md`, `references/examples.md`, `references/model-quirks.md`, `templates/image-prompt.md`
 
 ## Validation
 
-Validation has four layers:
+Validation has five layers:
 
 1. Frontmatter and skill structure pass `quick_validate.py`.
-2. A repository contract test confirms all three skills expose the same mode trigger, depth plan, focus plan, and anti-photography guardrails.
-3. Representative prompt cases cover dialogue close-up, over-the-shoulder conversation, wide interior isolation, an intentionally flat or compressed cinematic frame, and a non-cinematic product/portrait control case.
-4. Independent reviewers inspect the resulting instructions for film-language accuracy, cross-skill consistency, over-constraint, and loopholes that permit generic portrait framing.
+2. A repository contract test checks every entry point and required routed read path separately. A requirement found only in an optional, unrouted reference does not pass.
+3. Contradiction checks reject angle-alone power claims, lens-alone perspective claims, shallow blur as a substitute for a depth strategy, mandatory foreground or vignette language, and automatic portrait openings in Narrative Cinematic Mode.
+4. Representative prompt cases cover dialogue close-up, over-the-shoulder conversation, wide interior isolation, intentional flatness or compression, compact ECU or insert, clean portrait, editorial, and product controls, hybrid intent, and identity-only portrait-reference recomposition.
+5. Independent reviewers evaluate a matrix of the three entry points against cinematic cases, compact cases, controls, hybrid requests, and reference-driven cases.
 
 ## Non-Goals
 

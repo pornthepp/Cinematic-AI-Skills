@@ -18,11 +18,11 @@
 
 - [ ] **Step 1: Write a failing contract test**
 
-Create a Python script that reads the three target `SKILL.md` files and their named references. Assert that the corpus contains explicit Narrative Cinematic Mode routing, physical camera position, foreground/subject/background planning, a focus anchor and falloff, lens-plus-distance intent, anti-portrait guardrails, and an exception for ordinary portrait/product work. Print one line per missing requirement and exit non-zero on failure.
+Create a Python script that checks each target `SKILL.md` entry point and its required routed read path separately. Assert explicit Narrative Cinematic Mode and hybrid routing, physical camera position, subject-environment blocking, conditional depth strategies, compact ECU or insert handling, a focus anchor and behavior, camera-distance plus field-of-view intent, deliberate edge management, reference-role precedence, anti-portrait guardrails, and exceptions for ordinary portrait, editorial, and product work. A requirement found only in an optional, unrouted reference must not pass. Parse backtick paths, Markdown links, bare relative paths, and transitive reference links. Keep each predicate within one section, guard against negated or contradictory wording, and cover every predicate with positive and negative fixture tests. Add contradiction checks for angle-alone power claims, lens-alone perspective claims, shallow blur as a depth substitute, mandatory foreground or vignette language, and automatic `portrait of` openings in Narrative Cinematic Mode. Print the expected file or section for each missing or contradictory requirement and handle missing or unreadable files without a traceback.
 
 - [ ] **Step 2: Add representative evaluation cases**
 
-Document five inputs and rubrics: intimate kitchen dialogue close-up, over-the-shoulder confrontation, isolated figure in a wide apartment interior, an intentionally flat or compressed cinematic frame, and a clean product photograph control. Cinematic cases require a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Layered-depth cases prefer two or more independent depth cues; flat or compressed cases must not receive forced foreground clutter. The control case must remain clean and must not gain forced occlusion or vignette.
+Document inputs and rubrics for intimate kitchen dialogue close-up, over-the-shoulder confrontation, isolated figure in a wide apartment interior, intentional flatness or compression, compact ECU or insert, clean portrait or headshot, editorial and product controls, hybrid cinematic product-in-scene, ambiguous `cinematic editorial portrait`, and identity-only portrait-reference recomposition. Cinematic cases require a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Layered-depth cases require two or more independent depth cues; flat, compressed, and compact cases must not receive forced foreground clutter. Controls must remain clean and must not gain forced occlusion or vignette. Hybrid cases follow intended image function, and an identity-only portrait reference must not lock portrait composition.
 
 - [ ] **Step 3: Confirm the baseline fails**
 
@@ -32,7 +32,7 @@ Run:
 python tests/validate_cinematic_composition_contract.py
 ```
 
-Expected: non-zero exit with missing Narrative Cinematic Mode, focus-plan, and anti-photography requirements.
+Expected: non-zero exit with missing entry-path routing, Narrative Cinematic Mode, hybrid routing, focus-plan, compact handling, reference-role, contradiction, and anti-photography requirements.
 
 - [ ] **Step 4: Commit**
 
@@ -53,7 +53,7 @@ git commit -m "test: define cinematic composition contract"
 
 - [ ] **Step 1: Add mode routing and a mandatory spatial pass**
 
-Add the Narrative Cinematic Mode trigger and exemptions to `SKILL.md`. Insert camera position, blocking, depth plan, focus plan, lens-plus-distance, and edge containment before movement and continuity. Make the quality gate reject a film frame whose environment can be cropped away without changing its meaning.
+Add Narrative Cinematic Mode, hybrid precedence, non-cinematic exemptions, and compact ECU or insert handling directly to `SKILL.md`. Insert camera position, blocking, depth strategy, focus plan, camera-distance plus field-of-view intent, and deliberate edge management before movement and continuity. Make the quality gate reject a film frame whose environment can be cropped away without changing its meaning, except when the shot intentionally withholds context.
 
 - [ ] **Step 2: Add concrete vocabulary and decision rules**
 
@@ -65,7 +65,7 @@ Make the workflow assemble cinematic image prompts in story/camera/blocking/dept
 
 - [ ] **Step 4: Add one worked correction example**
 
-Add a before/after case called `Beautiful Portrait, Not A Film Frame`. Preserve subject identity and lighting while replacing the camera position, blocking, depth, and focus layers.
+Add a before/after case called `Beautiful Portrait, Not A Film Frame`. Preserve subject identity and lighting while replacing the camera position, blocking, depth, and focus layers. Correct existing examples that imply angle alone determines power, focal length alone changes perspective, or shallow blur alone communicates story.
 
 - [ ] **Step 5: Run the contract test**
 
@@ -87,23 +87,24 @@ git commit -m "feat: enforce narrative cinematic composition"
 - Modify: `generative-ai-visual-prompt-director/references/visual-prompt-framework.md`
 - Modify: `generative-ai-visual-prompt-director/references/visual-language.md`
 - Modify: `generative-ai-visual-prompt-director/references/iteration-and-troubleshooting.md`
+- Modify: `generative-ai-visual-prompt-director/references/examples.md`
 - Modify: `generative-ai-visual-prompt-director/templates/visual-prompt-brief.md`
 
 - [ ] **Step 1: Route cinematic story images before prompt assembly**
 
-Add a mode decision to the main workflow. For Narrative Cinematic Mode, require the shared camera contract and place composition before surface, texture, and style. Preserve existing ordering for non-cinematic product, typography, and portrait work.
+Add a mode decision and hybrid intent precedence directly to the main workflow. For Narrative Cinematic Mode, require the shared camera contract and its routed reference before prompt assembly, then place composition before surface, texture, and style. Preserve existing ordering for non-cinematic product, typography, editorial, and portrait work. Add a compact ECU or insert path.
 
 - [ ] **Step 2: Expand the framework and vocabulary**
 
-Add a cinematic image assembly format containing physical camera position, subject blocking, an explicit depth strategy, focus anchor and behavior, camera-distance and field-of-view intent, and deliberate edge management. Add a compact anti-photography guardrail table.
+Add a cinematic image assembly format containing physical camera position, subject blocking, an explicit depth strategy, focus anchor and behavior, camera-distance and field-of-view intent, and deliberate edge management. Make three-plane wording conditional on layered depth. Add reference-role precedence so identity-only portraits do not lock composition. Add a compact anti-photography guardrail table.
 
 - [ ] **Step 3: Add troubleshooting for the reported symptom**
 
 Add `Beautiful photograph, not a film frame` with the diagnostic checks from the design. The first test prioritizes camera position, blocking, and depth strategy, then re-checks dependent eyelines, exposure, scale, and action.
 
-- [ ] **Step 4: Update the prompt brief**
+- [ ] **Step 4: Update the prompt brief and examples**
 
-Separate `Camera position and viewpoint`, `Blocking and three-plane depth`, `Focus plan`, and `Edge containment` under composition. Mark them required only in Narrative Cinematic Mode.
+Separate `Camera position and viewpoint`, `Blocking and depth strategy`, `Focus plan`, and `Edge management` under composition. Mark the full fields required only in Narrative Cinematic Mode and provide a compact ECU or insert path. Add a narrative example that cannot be mistaken for a portrait or product template.
 
 - [ ] **Step 5: Run the contract test and commit**
 
@@ -121,15 +122,17 @@ Expected: platform-neutral assertions pass; GPT Image assertions may still fail.
 - Modify: `gpt-image-2-photoreal-synthesis/SKILL.md`
 - Modify: `gpt-image-2-photoreal-synthesis/references/photoreal-prompt-framework.md`
 - Modify: `gpt-image-2-photoreal-synthesis/references/visual-refinement-loop.md`
+- Modify: `gpt-image-2-photoreal-synthesis/references/examples.md`
+- Modify: `gpt-image-2-photoreal-synthesis/references/model-quirks.md`
 - Modify: `gpt-image-2-photoreal-synthesis/templates/image-prompt.md`
 
 - [ ] **Step 1: Split narrative cinematic stills from portrait/editorial mode**
 
-Add an explicit early routing decision. Narrative cinematic stills must open with the story moment and spatial construction, not `portrait of` or `editorial photo of`. Ordinary portrait/product modes retain their current clean framing choices.
+Add an explicit early routing decision with hybrid intent precedence. Narrative cinematic stills must open with the story moment and spatial construction, not `portrait of` or `editorial photo of`. Ordinary portrait, editorial, and product modes retain their current clean framing choices. Add compact ECU or insert handling.
 
 - [ ] **Step 2: Add a cinematic prompt blueprint**
 
-Add a separate ordered blueprint: story moment; physical camera position; blocking; depth strategy; focus journey; camera-distance and field-of-view intent; deliberate edge management; lighting; identity/material; optional color/finish. Keep the existing six-part blueprint for other modes.
+Add a separate ordered blueprint: story moment; physical camera position; blocking; depth strategy; focus journey; camera-distance and field-of-view intent; deliberate edge management; lighting; identity or material; optional color or finish. Make three-plane detail conditional on layered depth. Add reference-role precedence for identity-only portrait inputs. Keep the existing six-part blueprint for other modes.
 
 - [ ] **Step 3: Add a composition-only refinement pass**
 
@@ -137,7 +140,7 @@ In the refinement loop, diagnose and repair generic portrait framing while prese
 
 - [ ] **Step 4: Update the template**
 
-Add a mode field and cinematic-only spatial fields. Keep the compact general prompt skeleton for non-cinematic modes.
+Add a mode field and cinematic-only spatial fields, plus a compact ECU or insert path. Keep the compact general prompt skeleton for non-cinematic modes. Add one narrative still example and qualify model guidance that would otherwise favor square portrait framing or symmetry.
 
 - [ ] **Step 5: Run the contract test and commit**
 
@@ -170,7 +173,7 @@ Expected: all three report valid skill structure and frontmatter.
 
 - [ ] **Step 3: Conduct independent prompt reviews**
 
-Give fresh reviewers only the changed skill files and the five evaluation inputs. Require them to report whether each cinematic output contains a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Require them to reject formulaic foreground clutter and to accept motivated flatness or compression. Require the control output to remain a clean product photograph.
+Give fresh reviewers only the changed skill files and evaluation inputs. Evaluate a matrix of all three entry points against cinematic, compact, control, hybrid, and identity-reference cases. Require reviewers to report whether cinematic outputs contain a physical camera position, blocking, an explicit depth strategy, a focus plan, deliberate edge management, and story-bearing spatial relationships. Require them to reject formulaic foreground clutter, accept motivated flatness or compression and compact context withholding, preserve clean controls, follow hybrid intent precedence, and recompose identity-only portrait references without changing identity.
 
 - [ ] **Step 4: Fix every important review issue and re-run validation**
 
