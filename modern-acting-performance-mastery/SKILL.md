@@ -1,6 +1,6 @@
 ---
 name: modern-acting-performance-mastery
-description: Use when writing, directing, analyzing, or improving character performances, acting choices, emotional beats, dialogue delivery, character psychology, physical characterization, voice work, screen vs stage acting, or scenes requiring Stanislavski, Meisner, Strasberg, Adler, Chekhov, Chubbuck, Practical Aesthetics, or Laban methods.
+description: Use when writing, directing, analyzing, or improving character performances, acting choices, emotional beats, dialogue delivery, character psychology, physical characterization, object interaction, social reactions, body language, or AI image/video prompts where visible people need context-responsive, physically plausible behavior instead of generic poses or motion loops. Also use for Stanislavski, Meisner, Strasberg, Adler, Chekhov, Chubbuck, Practical Aesthetics, or Laban methods.
 license: Complete terms in LICENSE.txt
 ---
 
