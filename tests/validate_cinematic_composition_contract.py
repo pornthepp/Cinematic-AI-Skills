@@ -16,6 +16,10 @@ PATH_PATTERN = re.compile(
 )
 MANDATORY_READ = re.compile(r"\b(?:must|required|read|follow)\b", re.IGNORECASE)
 OPTIONAL_READ = re.compile(r"\b(?:optional|optionally|may|can)\b", re.IGNORECASE)
+TRAILING_OPTIONAL = re.compile(
+    r"^\s*(?:if needed|if useful|when needed|when useful|optional(?:ly)?|may)\b",
+    re.IGNORECASE,
+)
 ANGLE_ALONE_PATTERN = (
     r"(?:high|low) angle.{0,60}alone.{0,80}(?:makes|means|proves|shows).{0,80}"
     r"(?:powerful|weak|dominant|vulnerable)|"
@@ -120,11 +124,19 @@ def required_links(source: Path, text: str) -> set[Path]:
     for clause in clauses:
         mandatory_active = False
         previous_end = 0
-        for match in PATH_PATTERN.finditer(clause):
+        matches = list(PATH_PATTERN.finditer(clause))
+        for index, match in enumerate(matches):
             binding = clause[previous_end : match.start()]
+            next_start = (
+                matches[index + 1].start() if index + 1 < len(matches) else len(clause)
+            )
+            trailing = clause[match.end() : next_start]
             if MANDATORY_READ.search(binding):
                 mandatory_active = True
-            is_optional = OPTIONAL_READ.search(binding) is not None
+            is_optional = (
+                OPTIONAL_READ.search(binding) is not None
+                or TRAILING_OPTIONAL.search(trailing) is not None
+            )
             if mandatory_active and not is_optional:
                 links.add(resolve_link(source, match.group(1)))
             if is_optional:
@@ -622,6 +634,13 @@ def run_self_tests() -> list[str]:
     same_sentence_links = required_links(optional_source, same_sentence_route)
     if same_sentence_links != {(optional_source.parent / "required.md").resolve()}:
         failures.append("paths: same-sentence mandatory/optional binding failed")
+
+    trailing_optional_route = (
+        "Must read required.md and see background.md if needed."
+    )
+    trailing_optional_links = required_links(optional_source, trailing_optional_route)
+    if trailing_optional_links != {(optional_source.parent / "required.md").resolve()}:
+        failures.append("paths: trailing optional route qualifier binding failed")
 
     unreadable_diagnostics: list[str] = []
     missing = REPO_ROOT / "fixture/does-not-exist.md"
