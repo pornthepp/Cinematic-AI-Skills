@@ -16,6 +16,7 @@ Start here. Read only the reference that matches the task:
 
 | Need                                                                                           | Read                                  |
 | ---------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Purposeful human movement, locomotion, crowd behavior, realistic acting                        | `../modern-acting-performance-mastery/references/performance-direction-guide.md` |
 | Multi-shot sequence, continuity, storyboard table                                              | `references/storyboard-workflow.md`   |
 | Fight, chase, horror, romance, dialogue, product, music video, commercial, educational modules | `references/scene-modules.md`         |
 | Duration, camera, technical controls, safety, IP, anti-slop reference table, final templates   | `references/technical-and-safety.md`  |
@@ -57,6 +58,12 @@ Start here. Read only the reference that matches the task:
    Not personality, not backstory.
 3. Describe action as physical mechanics — who moves where, what force, what
    result. Not "fights dramatically."
+   For purposeful human movement, you **must read**
+   `../modern-acting-performance-mastery/references/performance-direction-guide.md`.
+   Define objective and destination, then compress performance to three to five
+   observable performance anchors: pace or rhythm, weight or posture, gaze,
+   load when relevant, and one environmental adaptation. Carry the motion
+   trajectory from initiation through one adjustment to the end state.
 4. Choose camera: name the shot size, angle, and movement. Not "cinematic
    angle."
 5. Add performance as visible behavior — breath, gaze direction, posture shift,
@@ -76,6 +83,9 @@ Read `templates/scene-prompt.md` first. Fill in each field:
 - `Character` — face, build, clothing, posture; what the camera sees
 - `Action` — physical mechanics: who moves where, what happens
 - `Performance` — visible behavior: breath, gaze, posture, hesitation
+- `Performance anchors` — three to five: intent, pace, weight, gaze, load or adaptation
+- `Motion trajectory` — initiation, sustained motion, adjustment, end state
+- `Environmental adaptation` — obstacle, surface, gap, crowd, or carried load
 - `Camera` — shot size, angle, movement; name the behavior
 - `Lighting/Color` — source, direction, color temperature; not adjectives
 - `Sound` — specific sources: footsteps, wind, breath, silence
@@ -85,6 +95,11 @@ Read `templates/scene-prompt.md` first. Fill in each field:
 ## Quality Gate
 
 Every word must pass one test: **can the model draw this?**
+
+For ordinary movement, reject generic slow walking, marching gait, equal stride
+loops, foot sliding, and a synchronized crowd. Preserve them when ritual,
+military drill, runway choreography, dance, or explicit slow motion motivates
+the behavior.
 
 - One action beat per clip.
 - Character is original and described in visual terms only.

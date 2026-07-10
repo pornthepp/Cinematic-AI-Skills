@@ -2,6 +2,24 @@
 
 Use this when the prompt belongs to a specific scene type.
 
+## Context-Responsive Performance
+
+For purposeful human movement, establish objective and destination before the
+motion signature. Use three to five high-value anchors: pace range, weight or
+posture, gaze, carried load when relevant, and one environmental adaptation.
+Describe initiation, sustained motion, one adjustment, and end state rather
+than a sequence of disconnected poses.
+
+Ordinary urgency is not a sprint, and calmness is not slow motion. A commuter
+may show urgency through efficient gap selection, compact steps, destination
+lock, and quick pace recovery after an obstacle. A person delaying arrival may
+move slower than the same crowd because the objective changes.
+
+Treat a crowd as overlapping flows. Give clusters different pace bands,
+destinations, attention targets, loads, and gap choices. Nearby reactions may
+propagate, but do not make every extra start, look, turn, or step in sync unless
+the scene is choreographed, drilled, or ritualized.
+
 ## Action or Fight
 
 Prioritize physical clarity over speed.

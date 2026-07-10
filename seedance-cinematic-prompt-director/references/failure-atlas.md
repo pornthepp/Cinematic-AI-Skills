@@ -14,6 +14,8 @@ and apply the primary repair.
 | Screen direction flips | Axis was not locked or reset intentionally | State screen direction explicitly or declare axis change |
 | Style flickers between shots | Sampler hopping between nearby clusters | Repeat exact style anchor phrase in every shot |
 | Subject frozen / no motion | Prompt described state, not action | Add one physical verb with endpoint |
+| Generic walk / marching gait | Destination, motion signature, and adaptation are missing | Preserve scene and identity; change pace, weight, gaze, and one environmental adaptation |
+| Synchronized crowd | Extras share one loop instead of local objectives | Give clusters different pace bands, destinations, loads, and gap choices |
 | Glitchy emotion / instant expression | Emotion was rushed, no time to land | Give the key beat at least 2 seconds |
 | Extra limbs or fingers | Dense action + close framing | Reduce action complexity or widen framing |
 | Text/watermark appears | No exclusion constraint | Add `no on-screen text, no watermark` constraint |
@@ -21,6 +23,14 @@ and apply the primary repair.
 | Camera move ignored | Fast tier or too many simultaneous instructions | Use Standard tier; simplify to one camera move |
 
 ## Sequence Failures
+
+### Context-Responsive Repair
+
+When locomotion looks generic, preserve identity, wardrobe, environment, camera,
+and successful lighting. Change the smallest responsible layer: first objective
+and destination, then pace and weight, then one environmental adaptation. Do not
+add random fidgets or rewrite every joint. Regular cadence remains valid for a
+motivated procession, drill, runway, dance, or requested slow-motion beat.
 
 | Symptom | Likely cause | Primary repair |
 |---|---|---|
