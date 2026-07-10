@@ -2,6 +2,48 @@
 
 Worked examples showing input and full output.
 
+## Fixing A Generic Bangkok Rush-Hour Walk
+
+### User Input
+
+> A Bangkok office worker walks through the city after work. Make it realistic.
+
+### Problem
+
+`Walks through Bangkok` leaves destination, pace, weight, attention, obstacles,
+and crowd response undefined. A video model may choose slow ceremonial steps,
+upright marching posture, an identical stride loop, or synchronized commuters.
+
+### Context-Responsive Direction
+
+```text
+Evening rush hour near the station. He is trying to reach the entrance before
+the next train, but he is not sprinting. He moves at a brisk commuter pace with
+compact, committed steps and a slight forward pitch. His gaze alternates
+between the opening ahead and the station entrance rather than sightseeing. His
+left hand holds the shoulder-bag strap, so the free arm swings more than the
+loaded side. When two pedestrians narrow the path, he shortens two steps, slips
+behind them without stopping, then returns to his previous pace. Nearby
+commuters share the general station-bound flow but move at different speeds,
+carry different loads, and choose different gaps; nobody marches in sync.
+```
+
+The behavior comes from rush hour, destination pressure, load, and crowd
+geometry. It is not a claim that all Bangkok residents walk this way.
+
+### Motivated Slower Exception
+
+```text
+The corridor around her moves quickly toward the lifts, but she is deliberately
+delaying arrival at a difficult meeting. She walks slower than the dominant
+flow without becoming slow motion, keeps to the edge so others can pass, checks
+a message she has already read, then stops briefly at a water dispenser she
+does not need. Her slower pace serves an objective: postpone reaching the door.
+```
+
+The same busy context produces different locomotion because the personal
+objective changes.
+
 ## Example 1: Turning Emotion Into Playable Direction
 
 ### User Input

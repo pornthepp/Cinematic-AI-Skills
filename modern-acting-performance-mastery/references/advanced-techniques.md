@@ -3,6 +3,35 @@
 Beyond basic objective-obstacle-tactic. Patterns for directing nuanced
 performances and avoiding common AI direction failures.
 
+## Generic Locomotion And Robotic Performance
+
+**Symptom:** A character walks in equal steps with upright posture and symmetric
+arm swing, often too slowly, while background people repeat the same cycle.
+
+**Cause:** The prompt names an action but omits destination pressure, motion
+signature, environmental adaptation, and trajectory. The model fills the gap
+with a smooth metronomic or marching prior.
+
+**Repair:** Preserve identity, wardrobe, scene, and successful camera work.
+Change the smallest performance layer first:
+
+1. state the immediate destination or objective;
+2. choose a context-relative pace range;
+3. specify weight, load, and gaze;
+4. add one obstacle or gap response;
+5. state how the character returns to or changes the baseline by the end.
+
+Do not repair generic locomotion by adding random fidgets or a long anatomy
+list. For short video, the motion budget is three to five observable anchors.
+
+## Context Is Not A Stereotype
+
+Local patterns are hypotheses from observable conditions. Rush hour near rapid
+transit, rain, heat, a narrow footpath, or closing time can motivate pace and
+route choices. Identity labels alone cannot. Always allow the personal objective
+to override the dominant flow: a person may delay arrival, search for someone,
+assist a child, carry a load, or recover from fatigue.
+
 ## The AI Direction Problem
 
 AI models (including the one reading this skill) have specific failure patterns
