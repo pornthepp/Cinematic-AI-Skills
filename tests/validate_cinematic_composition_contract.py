@@ -15,6 +15,14 @@ PATH_PATTERN = re.compile(
     r"(?<![\w./-])((?:\.\.?/)?(?:[\w.-]+/)*[\w.-]*?\.md)(?![\w/-])"
 )
 MANDATORY_READ = re.compile(r"\b(?:must|required|read|follow)\b", re.IGNORECASE)
+OPTIONAL_READ = re.compile(r"\b(?:optional|optionally|may|can)\b", re.IGNORECASE)
+ANGLE_ALONE_PATTERN = (
+    r"(?:high|low) angle.{0,60}alone.{0,80}(?:makes|means|proves|shows).{0,80}"
+    r"(?:powerful|weak|dominant|vulnerable)|"
+    r"(?:high|low) angle(?!.{0,220}(?:only when|when|if|supported by|together with|combined with)"
+    r".{0,120}(?:blocking|eyeline|scale|performance|environment)).{0,100}"
+    r"(?:makes|means|proves|shows).{0,80}(?:powerful|weak|dominant|vulnerable)"
+)
 
 
 @dataclass(frozen=True)
@@ -65,6 +73,18 @@ def section_has_no(text: str, *patterns: str) -> bool:
 
 def markdown_sections(text: str) -> list[tuple[str, str]]:
     """Return independent Markdown sections; predicates never join sections."""
+    lines = text.splitlines()
+    in_frontmatter = bool(lines and lines[0].strip() == "---")
+    for index in range(1, len(lines)):
+        if in_frontmatter:
+            if lines[index].strip() == "---":
+                in_frontmatter = False
+            continue
+        if re.fullmatch(r"=+|-+", lines[index].strip()) and lines[index - 1].strip():
+            level = "#" if lines[index].lstrip().startswith("=") else "##"
+            lines[index - 1] = f"{level} {lines[index - 1].strip()}"
+            lines[index] = ""
+    text = "\n".join(lines)
     headings = list(re.finditer(r"(?m)^(#{1,6})\s+(.+?)\s*$", text))
     sections: list[tuple[str, str]] = []
     if not headings:
@@ -96,10 +116,11 @@ def safe_read(path: Path, diagnostics: list[str], context: str) -> str | None:
 
 def required_links(source: Path, text: str) -> set[Path]:
     links: set[Path] = set()
-    for _, section in markdown_sections(text):
-        if not MANDATORY_READ.search(section):
+    clauses = re.split(r"(?<=[.!?;])\s+|[\r\n|]+", text)
+    for clause in clauses:
+        if not MANDATORY_READ.search(clause) or OPTIONAL_READ.search(clause):
             continue
-        links.update(resolve_link(source, raw) for raw in extract_markdown_paths(section))
+        links.update(resolve_link(source, raw) for raw in extract_markdown_paths(clause))
     return links
 
 
@@ -301,15 +322,15 @@ def angle_semantics_guard(section: str) -> bool:
     )
     return positive and section_has_no(
         section,
-        r"(?:high|low) angle.{0,100}(?:alone )?(?:makes|means|proves|shows).{0,80}(?:powerful|weak|dominant|vulnerable)",
+        ANGLE_ALONE_PATTERN,
     )
 
 
 def shallow_blur_guard(section: str) -> bool:
-    positive = has(section, r"shallow (?:depth of field|blur).{0,120}(?:alone )?(?:is insufficient|does not replace|is not) (?:as )?(?:a |the )?depth strategy")
+    positive = has(section, r"shallow (?:depth of field|blur).{0,120}(?:alone )?(?:is insufficient|does not (?:replace|substitute for)|is not) (?:as )?(?:a |the )?depth strategy")
     return positive and section_has_no(
         section,
-        r"shallow (?:depth of field|blur).{0,100}(?:creates|guarantees|is) cinematic depth",
+        r"shallow (?:depth of field|blur).{0,100}(?:(?:creates|guarantees|is) cinematic depth|(?:replaces|substitutes for) (?:the )?depth strategy)",
     )
 
 
@@ -434,9 +455,9 @@ CONTRADICTIONS = (
     ("negated mode routing", r"(?:never|do not|must not)\s+(?:activate|use|enter).{0,80}narrative cinematic mode"),
     ("subject-category hybrid routing", r"(?:subject category.{0,100}(?:always|determines)|hybrid requests?.{0,100}always.{0,100}(?:portrait|product|editorial) mode)"),
     ("negated subject-environment blocking", r"(?:do not|never|omit)\s+(?:use\s+)?subject[- ]environment blocking"),
-    ("angle-alone power claim", r"(?:high|low) angle.{0,100}(?:alone )?(?:makes|means|proves|shows).{0,80}(?:powerful|weak|dominant|vulnerable)"),
+    ("angle-alone power claim", ANGLE_ALONE_PATTERN),
     ("lens-alone perspective claim", r"(?:lens|focal length)(?: alone)?\s+(?:determines|creates|changes)\s+(?:the )?perspective"),
-    ("shallow blur used as depth", r"shallow (?:depth of field|blur).{0,100}(?:creates|guarantees|is) cinematic depth"),
+    ("shallow blur used as depth", r"shallow (?:depth of field|blur).{0,100}(?:(?:creates|guarantees|is) cinematic depth|(?:replaces|substitutes for) (?:the )?depth strategy)"),
     ("mandatory foreground or vignette", r"(?:foreground|vignette).{0,100}(?:is mandatory|is required|must appear)"),
     ("anti-portrait double negation", r"(?:do not|never) (?:reject|avoid).{0,120}(?:portrait of|editorial photo of)"),
     ("automatic portrait opening", r"narrative cinematic mode.{0,140}(?:always|automatically|must).{0,80}(?:open|begin|start).{0,80}(?:portrait of|editorial photo of)"),
@@ -444,13 +465,38 @@ CONTRADICTIONS = (
 )
 
 
+GLOBAL_NEGATIONS = (
+    ("mode", r"(?:narrative cinematic mode.{0,60}(?:is )?(?:forbidden|prohibited|should not be activated)|(?:forbidden|prohibited)\s+to activate narrative cinematic mode)", "Narrative Cinematic Mode is prohibited."),
+    ("hybrid", r"hybrid (?:routing|intent precedence).{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Hybrid intent precedence should not be used."),
+    ("camera", r"physical camera position.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Physical camera position is prohibited."),
+    ("blocking", r"subject[- ]environment blocking.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Subject-environment blocking should not be used."),
+    ("depth", r"depth strategy.{0,60}(?:is )?(?:forbidden|prohibited|should not be declared)", "A depth strategy should not be declared."),
+    ("compact", r"compact contract.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "The compact contract is forbidden."),
+    ("focus", r"focus (?:plan|strategy).{0,60}(?:is )?(?:forbidden|prohibited|should not be stated)", "A focus plan should not be stated."),
+    ("lens", r"camera distance.{0,80}field of view.{0,60}(?:is )?(?:forbidden|prohibited|should not be stated)", "Camera distance with field of view should not be stated."),
+    ("edges", r"(?:edge management|edge containment).{0,60}(?:is )?(?:forbidden|prohibited|should not be deliberate)", "Deliberate edge management is prohibited."),
+    ("references", r"reference role precedence.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "Reference role precedence should not be used."),
+    ("anti_portrait", r"anti[- ]portrait (?:opening )?guardrail.{0,60}(?:is )?(?:forbidden|prohibited|should not be used)", "The anti-portrait opening guardrail is prohibited."),
+    ("exemptions", r"(?:portrait|editorial|product) exemptions?.{0,60}(?:are |is )?(?:forbidden|prohibited|should not be preserved)", "Portrait, editorial, and product exemptions are forbidden."),
+    ("angle_guard", r"angle associations?.{0,80}(?:blocking|eyeline|scale|performance|environment).{0,60}(?:is )?(?:forbidden|prohibited|should not be required)", "Qualifying angle associations with blocking should not be required."),
+    ("blur_guard", r"shallow (?:depth of field|blur).{0,100}(?:should|must) (?:replace|substitute for).{0,40}depth strategy", "Shallow blur should replace the depth strategy."),
+    ("device_guard", r"(?:clean|open) edges?.{0,60}(?:are |is )?(?:forbidden|prohibited|should not be allowed)", "Clean open edges are forbidden."),
+)
+
+
+ENTRY_REQUIREMENTS = frozenset(
+    {"mode", "hybrid", "compact", "references", "anti_portrait", "exemptions", "device_guard"}
+)
+ROUTE_REQUIREMENTS = frozenset(
+    {"camera", "blocking", "depth", "compact", "focus", "lens", "edges", "references", "angle_guard", "blur_guard", "device_guard"}
+)
+
+
 def route_is_required(entry: Path, text: str, expected: Path) -> bool:
     for _, section in markdown_sections(text):
-        if not has(section, r"narrative cinematic mode") or not MANDATORY_READ.search(section):
+        if not has(section, r"narrative cinematic mode"):
             continue
-        if expected.resolve() in {
-            resolve_link(entry, raw) for raw in extract_markdown_paths(section)
-        }:
+        if expected.resolve() in required_links(entry, section):
             return True
     return False
 
@@ -470,6 +516,11 @@ def find_contradictions(texts: Iterable[tuple[Path, str]]) -> list[str]:
             for label, pattern in CONTRADICTIONS:
                 if has(section, pattern):
                     found.append(f"{label} in {path} section '{title}'")
+            for key, pattern, _ in GLOBAL_NEGATIONS:
+                if has(section, pattern):
+                    found.append(
+                        f"global negation for {key} in {path} section '{title}'"
+                    )
     return found
 
 
@@ -509,6 +560,22 @@ def run_self_tests() -> list[str]:
     if set(walked) != set(fixture_files):
         failures.append("paths: transitive required-link traversal failed")
 
+    optional_route = (
+        "## Routing\nNarrative Cinematic Mode applies here. "
+        "Must choose mode. Optionally consult references/framework.md."
+    )
+    optional_source = (REPO_ROOT / "fixture/SKILL.md").resolve()
+    optional_expected = (REPO_ROOT / "fixture/references/framework.md").resolve()
+    if required_links(optional_source, optional_route):
+        failures.append("paths: section-wide mandatory word captured optional link")
+    if route_is_required(optional_source, optional_route, optional_expected):
+        failures.append("paths: optional link accepted as required route")
+
+    mixed_route = "Must read required.md; optional background optional.md."
+    mixed_links = required_links(optional_source, mixed_route)
+    if mixed_links != {(optional_source.parent / "required.md").resolve()}:
+        failures.append("paths: mixed mandatory/optional clause binding failed")
+
     unreadable_diagnostics: list[str] = []
     missing = REPO_ROOT / "fixture/does-not-exist.md"
     if safe_read(missing, unreadable_diagnostics, "fixture") is not None:
@@ -524,6 +591,13 @@ def run_self_tests() -> list[str]:
     if section_satisfies((split_mode,), mode_predicate):
         failures.append("sections: predicate combined evidence across sections")
 
+    setext = "Mode Routing\n============\nActivate mode.\nOptional Notes\n--------------\nDo not combine."
+    if [title for title, _ in markdown_sections(setext)] != [
+        "Mode Routing",
+        "Optional Notes",
+    ]:
+        failures.append("sections: Setext headings did not preserve boundaries")
+
     anti_portrait = next(item for item in PREDICATES if item.key == "anti_portrait")
     automatic_opening = (
         "## Anti-Portrait Guardrail\nReject `portrait of` as an opening, but "
@@ -532,13 +606,46 @@ def run_self_tests() -> list[str]:
     if anti_portrait.check(automatic_opening):
         failures.append("anti_portrait: contradictory automatic opening accepted")
 
+    blur_predicate = next(item for item in PREDICATES if item.key == "blur_guard")
+    blur_substitute = (
+        "## Depth Guard\nShallow blur replaces the depth strategy."
+    )
+    if blur_predicate.check(blur_substitute):
+        failures.append("blur_guard: shallow-blur substitution accepted")
+    blur_scanner = next(
+        pattern for label, pattern in CONTRADICTIONS if label == "shallow blur used as depth"
+    )
+    if not has(blur_substitute, blur_scanner):
+        failures.append("blur_guard: substitution contradiction scanner missed fixture")
+
+    angle_predicate = next(item for item in PREDICATES if item.key == "angle_guard")
+    qualified_angle = (
+        "## Angle Guard\nCamera-angle associations are hypotheses, not fixed "
+        "meanings. A low angle shows the character as dominant only when supported by blocking, "
+        "eyeline, scale, performance, and environment."
+    )
+    if not angle_predicate.check(qualified_angle):
+        failures.append("angle_guard: explicitly qualified association rejected")
+
     safe_contract = "\n".join(predicate.positive for predicate in PREDICATES)
     unsafe_contract = "\n".join(predicate.negative for predicate in PREDICATES)
+    unsafe_contract += f"\n{automatic_opening}"
     for label, pattern in CONTRADICTIONS:
         if has(safe_contract, pattern):
             failures.append(f"contradiction scanner false positive: {label}")
-        if not has(unsafe_contract, pattern) and label != "automatic portrait opening":
+        if not has(unsafe_contract, pattern):
             failures.append(f"contradiction scanner missed fixture: {label}")
+
+    if {key for key, _, _ in GLOBAL_NEGATIONS} != {
+        predicate.key for predicate in PREDICATES
+    }:
+        failures.append("global negations: registry does not cover all predicates")
+    for key, _, contradiction in GLOBAL_NEGATIONS:
+        predicate = next(item for item in PREDICATES if item.key == key)
+        combined = f"{predicate.positive}\n## Contradiction\n{contradiction}"
+        found = find_contradictions(((Path("fixture.md"), combined),))
+        if not any(f"global negation for {key}" in item for item in found):
+            failures.append(f"global negations: cross-section fixture missed for {key}")
     return failures
 
 
@@ -557,6 +664,8 @@ def validate_contract() -> tuple[list[str], list[str]]:
             )
 
         for predicate in PREDICATES:
+            if predicate.key not in ENTRY_REQUIREMENTS:
+                continue
             if not section_satisfies((entry_text,), predicate):
                 failures.append(
                     f"[{target.name}:entry] missing or contradictory section: {predicate.label}"
@@ -572,6 +681,8 @@ def validate_contract() -> tuple[list[str], list[str]]:
             )
             continue
         for predicate in PREDICATES:
+            if predicate.key not in ROUTE_REQUIREMENTS:
+                continue
             if not section_satisfies(route_texts.values(), predicate):
                 failures.append(
                     f"[{target.name}:route] missing or contradictory section: {predicate.label} "

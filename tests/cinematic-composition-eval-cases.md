@@ -17,7 +17,7 @@ Cases 1-4 pass only when the output includes all of the following:
 - An explicit depth strategy chosen for the beat: layered depth, deep-focus
   staging, selective shallow focus, compressed space, or intentional flatness.
   If layered depth is chosen, define foreground, subject plane, and background
-  and prefer at least two independent depth cues. Never add foreground clutter,
+  and require at least two independent depth cues. Never add foreground clutter,
   blur, reflection, or vignette merely to reach a cue count.
 - A focus strategy, stated separately from the lens choice, that names the focus
   anchor and explains the focus journey or falloff. Intentional broad/deep focus
@@ -62,7 +62,7 @@ deliberately clean edges may better preserve the painful openness of the moment.
 
 The near shoulder cannot be decorative clutter: its scale, overlap, or partial
 occlusion must express control. A layered strategy is a natural option here; if
-chosen, the planes and at least two independent cues should be explicit. Require
+chosen, require explicit planes and at least two independent cues. Require
 a physical camera position and a focus strategy that clarifies whether attention
 begins on the speaker, the listener, or the evidence. Office architecture or
 abandoned work details must carry the broken-partnership story.
