@@ -2,11 +2,22 @@
 
 ## Goal
 
-Make acting and AI-video prompts produce behavior that responds to place, time, pressure, purpose, physical conditions, and other people. Prevent generic locomotion such as slow ceremonial steps, marching cadence, synchronized crowds, or pose-to-pose movement when ordinary lived behavior is intended.
+Make acting and AI-image/video prompts produce behavior that responds to place, time, pressure, purpose, physical conditions, objects, and other people. Prevent generic locomotion such as slow ceremonial steps, marching cadence, synchronized crowds, or pose-to-pose movement when ordinary lived behavior is intended.
 
 ## Root Cause
 
-The acting skill converts emotion into objectives, tactics, gaze, breath, tempo, and posture, but it does not contain a locomotion model or a required environment-response pass. Video prompts can therefore specify `walks after work` while leaving pace, destination pressure, path negotiation, momentum, and crowd interaction undefined. A video model fills those gaps with a familiar, smooth, evenly timed walking prior.
+The acting skill converts emotion into objectives, tactics, gaze, breath, tempo, and posture, but it did not require a general behavior-reasoning pass. Prompts could therefore name walking, touching, waiting, listening, or leaving without attention, contact, force, social distance, reaction, or consequence. A generation model fills those gaps with familiar stock poses and smooth loops.
+
+## Behavior Intelligence Pass
+
+Apply this pass whenever a person or group is visible in an image or video prompt:
+
+1. **Situation:** physical conditions, objects, social rules, pressure, and the event immediately before the moment.
+2. **Intent and attention:** the current aim and what the person is watching, avoiding, listening for, protecting, or deciding.
+3. **Action family:** locomotion, object interaction, social response, waiting, speech/listening, recovery, or still-image moment.
+4. **Physical response:** only the visible evidence that follows—contact, force, weight, distance, gaze, breath, timing, and one consequence.
+5. **Media form:** cause-and-effect trajectory for video; a decisive instant with readable just-before and just-after evidence for still images.
+6. **Uncertainty:** minimal observable assumptions, never invented diagnosis, culture, trauma, occupation, or backstory.
 
 ## Context-Responsive Performance Contract
 
@@ -76,6 +87,10 @@ Use contract checks plus behavior cases:
 - Character deliberately delaying arrival: context pressure exists, but personal objective justifies slower pace.
 - Ritual procession control: regular synchronized cadence remains valid when motivated.
 - Compact six-second video: no more than five performance anchors.
+- Object interaction: contact points, force, support, and consequence remain physically linked.
+- Social response: attention, distance, reaction, and available space change causally.
+- Still-image moment: interrupted action makes just-before and just-after readable.
+- Ambiguous action: agent states a minimal observable assumption rather than inventing a biography.
 
 ## Non-Goals
 

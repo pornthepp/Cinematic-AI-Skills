@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development (recommended) or executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make acting and video-prompt skills describe purposeful, context-responsive human behavior instead of generic marching, slow ceremonial walking, or synchronized crowd motion.
+**Goal:** Make acting and image/video-prompt skills reason from situation, intent, attention, physical response, and consequence instead of emitting generic poses, marching, slow ceremonial walking, or synchronized crowd motion.
 
-**Architecture:** Add a shared Context-Responsive Performance Contract to the modern acting skill, then expose a compact motion-signature handoff in Seedance and the platform-neutral video workflow. Validate both ordinary behavior and motivated exceptions so realism does not become a new fast-walking formula.
+**Architecture:** Add a shared Context-Responsive Performance and Behavior Intelligence Contract to the modern acting skill, then expose compact performance handoffs in Seedance and platform-neutral image/video workflows. Validate locomotion, object interaction, social response, still-image moments, uncertainty, and motivated exceptions so realism does not become a new formula.
 
 **Tech Stack:** Markdown skill files, Python 3 standard library, Git, Codex skill validator.
 
@@ -16,7 +16,7 @@
 - Create: `tests/validate_context_responsive_performance.py`
 - Create: `tests/context-responsive-performance-eval-cases.md`
 
-- [ ] Write a RED contract test that checks modern acting and Seedance entry points plus required routed references for given circumstances, destination/objective, personal baseline, motion signature, environmental adaptation, motivated variation, trajectory, anti-marching, anti-synchronized-crowd, cultural guardrail, and compact three-to-five-anchor video handoff.
+- [ ] Write a RED contract test that checks modern acting and Seedance entry points plus required routed references for situation, intent, attention, action family, object interaction, social response, still-image moment, personal baseline, motion signature, environmental adaptation, motivated variation, trajectory, anti-marching, anti-synchronized-crowd, cultural guardrail, uncertainty, and compact three-to-five-anchor video handoff.
 - [ ] Add the seven evaluation cases from the design, with explicit pass/fail rubrics and one cultural-stereotype rejection check.
 - [ ] Run `python tests/validate_context_responsive_performance.py`; expect non-zero exit because production requirements are missing.
 - [ ] Commit with `test: define context-responsive performance contract`.
@@ -31,7 +31,7 @@
 - Modify: `modern-acting-performance-mastery/templates/performance-direction.md`
 
 - [ ] Add the contract and require the performance direction guide for physical-action or AI-video tasks.
-- [ ] Add locomotion, motion signature, environment-response, crowd-flow, variation-with-cause, trajectory, and physical support rules.
+- [ ] Add the Behavior Intelligence Pass plus locomotion, object interaction, social response, still-image moment, environment-response, crowd-flow, variation-with-cause, trajectory, uncertainty, and physical support rules.
 - [ ] Add anti-robotic and anti-stereotype failure diagnosis.
 - [ ] Add worked rush-hour transit correction and motivated slower exception.
 - [ ] Update the template with context pressure, destination, personal baseline, motion signature, adaptation, variation, and trajectory fields.
